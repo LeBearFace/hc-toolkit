@@ -70,7 +70,7 @@ const r=await p.evaluate(async(now)=>{const o={};const wait=ms=>new Promise(r=>s
   // ---- courbe
   await openItem(385);await wait(400);const ch=document.getElementById('chart');
   o.purple=(ch.innerHTML.match(/#a259ff/g)||[]).length>=3&&/Ton achat/.test(ch.innerHTML)&&/Ta vente/.test(ch.innerHTML)&&!/Caporal/.test(ch.innerHTML);
-  o.blue=/#3b8eea/.test(ch.innerHTML)&&/offre d'achat/.test(ch.innerHTML);
+  o.blue=/#1f6fd1/.test(ch.innerHTML)&&/offre d'achat HCW/.test(ch.innerHTML);
   o.alchLine=/alch net/.test(ch.innerHTML);o.legend=ch.querySelectorAll('[data-chopt]').length>=4;
   const cb=ch.querySelector('[data-chopt="mine"]');cb.checked=false;cb.dispatchEvent(new Event('change',{bubbles:true}));await wait(300);
   o.toggle=!/Ton achat/.test(document.getElementById('chart').innerHTML);chOpt.mine=true;store.set('chOpt',chOpt);

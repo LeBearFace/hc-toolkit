@@ -4628,7 +4628,7 @@ document.addEventListener('input',e=>{if(tab!=='db')return;const k=e.target.data
 {const _hf=hcwFetch;hcwFetch=async function(){await _hf();if(tab==='db'){if(typeof dbGrid!=='undefined'&&dbGrid&&document.getElementById('dbGrid'))dbGridHcw();else render()}}}
 
 /* ---------- courbe de la fiche : 🟣 tes échanges, 🔵 carnet HCW, alch, OSRS normal ---------- */
-let chOpt=Object.assign({mine:true,hcw:true,alch:true,os:false,avg:true},store.get('chOpt',{}));
+let chOpt=Object.assign({mine:true,hcw:true,alch:true,os:false,avg:true,clip:true},store.get('chOpt',{}));
 let OS_TS={};
 async function chOverlay(id,t0,t1){const o={mine:[],hcw:null,alch:null,os:[],avg:null};
   if(chOpt.mine)for(const r of Object.values(empTx)){if(r[0]!==WORLD||r[2]!==+id)continue;const t=r[7]/1000;if(t>=t0-60&&t<=t1+3600)o.mine.push({t,p:r[6],q:r[5],b:!!r[4],who:r[1]})}
@@ -4647,21 +4647,23 @@ drawChart=async function(){
   const xs=data.map(d=>d.timestamp),t0=xs[0],t1=xs[xs.length-1]||t0+1;
   const O=await chOverlay(id,t0,t1);if(id!==curItem)return;
   const vals=data.flatMap(d=>[d.avgHighPrice,d.avgLowPrice]).filter(v=>v!=null);
-  let lo=Math.min(...vals),hi=Math.max(...vals);const inBand=v=>v!=null&&v>=lo*0.5&&v<=hi*2;
+  let lo=Math.min(...vals),hi=Math.max(...vals);let clipped=false;
+  if(chOpt.clip&&vals.length>=10){const s=vals.slice().sort((a,b)=>a-b),q=f=>s[Math.min(s.length-1,Math.max(0,Math.round(f*(s.length-1))))];const l2=q(.02),h2=q(.98);if(h2>l2&&(hi>h2*1.15||lo<l2*0.87)){lo=l2;hi=h2;clipped=true}}
+  const inBand=v=>v!=null&&v>=lo*0.5&&v<=hi*2;
   const extra=[].concat(O.mine.map(x=>x.p),O.hcw?[O.hcw.bid,O.hcw.ask]:[],[O.alch,O.avg],O.os.flatMap(d=>[d.avgHighPrice,d.avgLowPrice])).filter(inBand);
   lo=Math.min(lo,...extra);hi=Math.max(hi,...extra);if(lo===hi){lo*=.95;hi*=1.05}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
   const vmax=Math.max(1,...data.map(d=>(d.highPriceVolume||0)+(d.lowPriceVolume||0)));
-  const X=t=>P.l+(t-t0)/(t1-t0||1)*(W-P.l-P.r),Y=v=>P.t+(hi-v)/(hi-lo)*ph,yIn=v=>v!=null&&v>=lo&&v<=hi;
+  const X=t=>P.l+(t-t0)/(t1-t0||1)*(W-P.l-P.r),Y=v=>P.t+(hi-Math.min(hi,Math.max(lo,v)))/(hi-lo)*ph,yIn=v=>v!=null&&v>=lo&&v<=hi;
   const line=(D,k)=>{let s='',pen=false;D.forEach(d=>{if(d[k]==null||d.timestamp<t0||d.timestamp>t1){pen=false;return}s+=(pen?'L':'M')+X(d.timestamp).toFixed(1)+','+Y(d[k]).toFixed(1);pen=true});return s};
   const ticks=4,grid=[];for(let i=0;i<=ticks;i++){const v=lo+(hi-lo)*i/ticks;grid.push(`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${gp(v)}</text>`)}
   const bw=Math.max(1,(W-P.l-P.r)/data.length-1),vy0=H-P.b;
   const bars=data.map(d=>{const v=(d.highPriceVolume||0)+(d.lowPriceVolume||0);const h=v/vmax*VH;return `<rect x="${X(d.timestamp)-bw/2}" y="${vy0-h}" width="${bw}" height="${h}" fill="var(--muted)" opacity=".35"/>`}).join('');
   const hl=(v,c,lab,dash)=>yIn(v)?`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${c}" stroke-width="1.3" stroke-dasharray="${dash||'5 4'}"/><text x="${W-P.r-2}" y="${(Y(v)-3).toFixed(1)}" text-anchor="end" font-size="10" fill="${c}">${lab} ${gp(v)}</text>`:'';
   let ov='';
-  if(O.os.length){ov+=`<path d="${line(O.os,'avgHighPrice')}" fill="none" stroke="#9aa3ad" stroke-width="1.2" stroke-dasharray="2 3"/><path d="${line(O.os,'avgLowPrice')}" fill="none" stroke="#9aa3ad" stroke-width="1.2" stroke-dasharray="2 3"/>`}
+  if(O.os.length){ov+=`<path d="${line(O.os,'avgHighPrice')}" fill="none" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="3 3"/><path d="${line(O.os,'avgLowPrice')}" fill="none" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="3 3"/>`}
   if(O.avg)ov+=hl(O.avg,'var(--gold)','moy. 24 h','1 3');
   if(O.alch)ov+=hl(O.alch,'#e0902f','alch net');
-  if(O.hcw){ov+=hl(O.hcw.bid,'#3b8eea','🔵 offre d\'achat');ov+=hl(O.hcw.ask,'#3b8eea','🔵 offre de vente','8 3')}
+  if(O.hcw){ov+=hl(O.hcw.bid,'#1f6fd1','offre d\'achat HCW');ov+=hl(O.hcw.ask,'#1f6fd1','offre de vente HCW','8 3')}
   const PU='#a259ff';const mine=O.mine.filter(x=>yIn(x.p));
   if(mine.length){ov+=`<path d="${mine.map((x,k)=>(k?'L':'M')+X(Math.max(t0,Math.min(t1,x.t))).toFixed(1)+','+Y(x.p).toFixed(1)).join('')}" fill="none" stroke="${PU}" stroke-width="1.6" opacity=".75"/>`;
     ov+=mine.map(x=>{const cx=X(Math.max(t0,Math.min(t1,x.t))),cy=Y(x.p);const tt=`<title>${x.b?'Ton achat':'Ta vente'} : ${nf.format(x.q)} × ${nf.format(x.p)} gp · ${esc(x.who)} · ${new Date(x.t*1000).toLocaleString('fr-BE')}</title>`;
@@ -4671,16 +4673,16 @@ drawChart=async function(){
   $('#chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Historique des prix">${grid.join('')}${bars}
    <path d="${line(data,'avgHighPrice')}" fill="none" stroke="var(--up)" stroke-width="1.8"/><path d="${line(data,'avgLowPrice')}" fill="none" stroke="var(--down)" stroke-width="1.8"/>${ov}${xl}
    <line id="cx" y1="${P.t}" y2="${vy0}" stroke="var(--gold)" stroke-dasharray="3 3" visibility="hidden"/><rect id="hov" x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${vy0-P.t}" fill="transparent" style="pointer-events:${mine.length?'none':'all'}"/></svg>
-   <div id="tip" class="mut" style="font-size:12px;min-height:18px;margin-top:4px">Survole le graphique pour voir les valeurs${mine.length?' ; survole un triangle violet pour ton échange':''}.</div>${chLegend(O)}`;
+   <div id="tip" class="mut" style="font-size:12px;min-height:18px;margin-top:4px">Survole le graphique pour voir les valeurs${mine.length?' ; survole un triangle violet pour ton échange':''}.</div>${chLegend(Object.assign(O,{clipped}))}`;
   const svg=$('#chart svg');
   svg.addEventListener('mousemove',e=>{const b=svg.getBoundingClientRect();const x=(e.clientX-b.left)/b.width*W;if(x<P.l)return;
     let best=data[0];for(const d of data)if(Math.abs(X(d.timestamp)-x)<Math.abs(X(best.timestamp)-x))best=d;
     const cx=svg.querySelector('#cx');cx.setAttribute('x1',X(best.timestamp));cx.setAttribute('x2',X(best.timestamp));cx.setAttribute('visibility','visible');
     const osd=O.os.length?O.os.reduce((a,d)=>Math.abs(d.timestamp-best.timestamp)<Math.abs(a.timestamp-best.timestamp)?d:a,O.os[0]):null;
-    $('#tip').innerHTML=`${new Date(best.timestamp*1000).toLocaleString('fr-BE')} · haut <b class="up">${ex(best.avgHighPrice)}</b> · bas <b class="down">${ex(best.avgLowPrice)}</b> · volume ${ex((best.highPriceVolume||0)+(best.lowPriceVolume||0))}${osd?` · <span style="color:#9aa3ad">OSRS ${ex(midp(osd.avgHighPrice,osd.avgLowPrice))}</span>`:''}`})}
-function chLegend(O){O=O||{mine:[],os:[]};const it=(k,c,l,n)=>`<label class="ch-lg"><input type="checkbox" data-chopt="${k}" ${chOpt[k]?'checked':''}><span style="color:${c}">■</span> ${l}${n!=null?` <span class="mut">(${n})</span>`:''}</label>`;
+    $('#tip').innerHTML=`${new Date(best.timestamp*1000).toLocaleString('fr-BE')} · haut <b class="up">${ex(best.avgHighPrice)}</b> · bas <b class="down">${ex(best.avgLowPrice)}</b> · volume ${ex((best.highPriceVolume||0)+(best.lowPriceVolume||0))}${osd?` · <span style="color:#5f6b7a">OSRS ${ex(midp(osd.avgHighPrice,osd.avgLowPrice))}</span>`:''}`})}
+function chLegend(O){O=O||{mine:[],os:[]};const it=(k,c,l,n)=>`<label class="ch-lg"><input type="checkbox" data-chopt="${k}" ${chOpt[k]?'checked':''}><span style="color:${c};font-size:1.3em;line-height:1">■</span> ${l}${n!=null?` <span class="mut">(${n})</span>`:''}</label>`;
   return `<div class="row small" style="gap:10px;flex-wrap:wrap;margin-top:4px"><span><b class="up">━</b> prix haut</span><span><b class="down">━</b> prix bas</span>
-   ${it('mine','#a259ff','🟣 mes échanges (Flipping Utilities)',chOpt.mine?O.mine.length:null)}${it('hcw','#3b8eea','🔵 carnet HCW Tool Kit')}${it('alch','#e0902f','alch net')}${it('avg','var(--gold)','moyenne 24 h')}${WORLD==='hc'?it('os','#9aa3ad','OSRS normal',chOpt.os?O.os.length:null):''}</div>
+   ${it('mine','#a259ff','mes échanges (Flipping Utilities)',chOpt.mine?O.mine.length:null)}${it('hcw','#1f6fd1','carnet HCW Tool Kit')}${it('alch','#e0902f','alch net')}${it('avg','var(--gold)','moyenne 24 h')}${WORLD==='hc'?it('os','#5f6b7a','OSRS normal',chOpt.os?O.os.length:null):''}${it('clip','var(--muted)','✂ couper les pics'+(O.clipped?' (coupés)':''))}</div>
    ${chOpt.mine&&!O.mine.length?'<p class="small mut">Aucun de tes échanges sur cette période : importe Flipping Utilities dans Mon empire, ou allonge la période.</p>':''}`}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chopt;if(!k)return;chOpt[k]=e.target.checked;store.set('chOpt',chOpt);drawChart()});
 
@@ -4822,7 +4824,7 @@ renderDb=function(){_renderDb();const host=$('#alertsHost');const tw=host.queryS
     const cb=box.querySelector('[data-dba="csv"]');if(cb&&!box.querySelector('[data-dba="csvv"]'))cb.insertAdjacentHTML('afterend',' <button class="btn" data-dba="csvv" title="Seulement ce que tu vois : filtres d\'en-tête, tri et colonnes affichées">⬇ CSV de la vue</button>')};
   if(window.Tabulator)go();else{const n=document.createElement('p');n.className='small mut';n.id='dbLoading';n.textContent='Chargement du tableau avancé (tri multiple, filtres, groupes)…';tw.closest('.tablewrap').before(n);
     loadTabu().then(okT=>{const l=$('#dbLoading');if(okT){if(l)l.remove();go()}else if(l)l.textContent='Tableau avancé indisponible (pas de réseau vers jsDelivr) : tableau simple.'})}};
-let dbHcwIds=[];function dbGridHcw(){if(!dbGrid)return;try{dbGrid.updateData(dbHcwIds.filter(i=>i in HCWI).map(id=>({id,bid:hcwOf(id,'bestBid'),ask:hcwOf(id,'bestAsk')})))}catch(e){}}
+let dbHcwIds=[];function dbGridHcw(){if(!dbGrid)return;try{const L=dbHcwIds.filter(i=>i in HCWI&&dbGrid.getRow(i)).map(id=>({id,bid:hcwOf(id,'bestBid'),ask:hcwOf(id,'bestAsk')}));if(L.length)Promise.resolve(dbGrid.updateData(L)).catch(()=>{})}catch(e){}}
 
 /* ---------- tri au clic sur n'importe quel tableau de l'outil (calculateurs, Mon empire…) ---------- */
 function cellNum(t){t=t.replace(/[\s  ]/g,'');if(!t||/^(–|-|N\/A|…)$/i.test(t))return null;const m=/^([+-−]?)(\d+(?:[.,]\d+)?)(k|M)?/.exec(t);if(!m)return NaN;
