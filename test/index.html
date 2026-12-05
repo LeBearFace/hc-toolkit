@@ -4765,25 +4765,27 @@ function loadTabu(){if(window.Tabulator)return Promise.resolve(true);if(tabuP)re
   tabuP=new Promise(res=>{const l=document.createElement('link');l.rel='stylesheet';l.href=TABU_CDN+'css/tabulator_midnight.min.css';document.head.appendChild(l);
     const s=document.createElement('script');s.src=TABU_CDN+'js/tabulator.min.js';s.onload=()=>res(!!window.Tabulator);s.onerror=()=>{tabuP=null;res(false)};document.head.appendChild(s);setTimeout(()=>res(!!window.Tabulator),12000)});return tabuP}
 /* catégories : déduites du nom et des recettes (le wiki n'en donne pas pour le GE) */
-const CATS=[['🐟 Cru (poisson, viande)',/^raw /],['🌿 Herbes',/^(grimy|clean) |^(guam|marrentill|tarromin|harralander|ranarr|toadflax|irit|avantoe|kwuarm|huasca|snapdragon|cadantine|lantadyme|dwarf weed|torstol) leaf$/],
+const CATS=[['🐟 Cru (poisson, viande)',/^raw /],['🌿 Herbes',/^(grimy )?(guam leaf|marrentill|tarromin|harralander|ranarr weed|toadflax|irit leaf|avantoe|kwuarm|huasca|snapdragon|cadantine|lantadyme|dwarf weed|torstol)$/],
+  ['🍎 Fruits & légumes',/^(grapes|orange|banana|pineapple|potato|tomato|cabbage|onion|coconut|watermelon|strawberry|sweetcorn|cooking apple|papaya fruit|lemon|lime|redberries|cadava berries|dwellberries|jangerberries|white berries|poison ivy berries|garlic|spinach roll)$/],
   ['🌱 Graines & pousses',/ seeds?$|sapling$|seedling$/],['🧪 Potions',/potion|brew|restore|antipoison|antidote|antifire|antivenom|\(\d\)$|mix\(\d\)$/],['🔮 Runes',/ rune$/],
-  ['🦴 Os & restes',/bones$|ashes$|remains$|^ensouled /],['🏹 Munitions',/arrows?(\(p\+*\))?$|bolts?( \(e\))?(\(p\+*\))?$|darts?(\(p\+*\))?$|javelins?(\(p\+*\))?$|throwing|cannonball|chinchompa|tips?$|heads?$|shafts?$/],
+  ['🦴 Os & restes',/bones$|ashes$|remains$|^ensouled /],['🏹 Munitions',/arrows?(\(p\+*\))?$|bolts?( \(e\))?(\(p\+*\))?$|darts?(\(p\+*\))?$|javelins?(\(p\+*\))?$|throwing|cannonball|chinchompa|tips?$|heads?$|shafts?$|\w knife(\(p\+*\))?$|brutal$/],
   ['⛏️ Minerais & barres',/ ore$| bar$|^coal$|^clay$|essence|^amethyst$|^granite|^sandstone|^limestone/],['🪵 Bûches & planches',/logs$|plank$/],
   ['💎 Gemmes & bijoux',/sapphire|emerald|ruby|diamond|dragonstone|onyx|zenyte|opal|jade|topaz|amulet|necklace|ring(\(\d\))?$|bracelet|tiara/],
-  ['🧵 Cuir & tissus',/hide$|leather$|^wool$|^flax$|bow string|cloth$|silk$/],['⛵ Sailing',CX_SHIP],
+  ['🧵 Cuir & tissus',/hide$|leather$|^wool$|^flax$|bow string|cloth$|silk$|fur$|snakeskin|ball of wool|^thread$|bolt of/],['⛵ Sailing',CX_SHIP],
   ['🧰 Outils',/pickaxe|(?<!battle)axe$|hatchet|chisel|^hammer$|tinderbox|harpoon|fishing rod|^saw$|needle|pestle|^bucket|^jug|^vial|^pot$|^knife$|lobster pot|small fishing net/],
   ['🛡️ Armures',/helm|platebody|platelegs|plateskirt|chainbody|kiteshield|sq shield|boots|gloves|vambraces|chaps|body$|coif|hat$|hood$|robe|cape|shield$|legs$|top$|skirt$|defender|mask$|tassets|chestplate/],
   ['⚔️ Armes',/sword|scimitar|dagger|mace$|battleaxe|warhammer|halberd|spear|hasta|whip|bow$|crossbow|staff|wand$|claws|maul|blowpipe|trident|sceptre|scythe|godsword|rapier/],
   ['📜 Clues & téléportations',/clue|casket|teleport|tablet$/],['🎁 Packs & sets',/pack$|set$|\(set\)/]];
 let _catC=new Map(),_catN=-1;
 function itemCat(m){if(_catN!==RECIPES.length){_catC=new Map();_catN=RECIPES.length}if(_catC.has(m.id))return _catC.get(m.id);const n=m.name.toLowerCase();let c=null;for(const [l,re] of CATS)if(re.test(n)){c=l;break}
-  if(!c){const X=dbIndex();if(X.prodSk[n]==='Cooking')c='🍖 Nourriture'}_catC.set(m.id,c||'❔ Autres');return c||'❔ Autres'}
+  if(!c){const X=dbIndex();if(X.prodSk[n]==='Cooking')c='🍖 Nourriture';else if(X.useSk[n])c='🔧 Matière · '+(SKFR[X.useSk[n]]||X.useSk[n]);else if(X.prodSk[n])c='🔨 Produit · '+(SKFR[X.prodSk[n]]||X.prodSk[n])}_catC.set(m.id,c||'❔ Autres');return c||'❔ Autres'}
 const tier=p=>!p?'Sans prix (N/A)':p<100?'1 · moins de 100':p<1e3?'2 · 100 à 1 000':p<1e4?'3 · 1 k à 10 k':p<1e5?'4 · 10 k à 100 k':p<1e6?'5 · 100 k à 1 M':'6 · plus de 1 M';
 const freshG=a=>a==null?'4 · jamais échangé':a<3600?'1 · moins d\'1 h':a<86400?'2 · moins d\'1 jour':'3 · plus d\'1 jour (périmé)';
 const DB_GRP={'':'Pas de groupes',cat:'Catégorie',skill:'Métier qui le fabrique',tier:'Tranche de prix',fresh:'Fraîcheur du prix',mem:'F2P / membres',mine:'🟣 Dans mes banques',alchG:'Rentable à l\'alch'};
 const grpOf=(k,r)=>k==='cat'?r.cat:k==='skill'?r.skill:k==='tier'?tier(r.hi||r.lo):k==='fresh'?freshG(r.age):k==='mem'?(r.mem?'⭐ Membres':'F2P'):k==='mine'?(r.bank!=null?'🟣 Oui':'Non'):k==='alchG'?(r.alch==null?'N/A':r.alch>0?'✔ Oui':'Non'):'';
 /* index : métier principal qui fabrique chaque objet */
-const _dbIndex=dbIndex;dbIndex=function(){const X=_dbIndex();if(!X.prodSk){X.prodSk={};RECIPES.forEach(r=>{if(!r.out)return;const k=r.out.toLowerCase();if(X.prodSk[k])return;const s=(r.sk||[]).find(x=>x.xp>0)||(r.sk||[])[0];if(s)X.prodSk[k]=s.n})}return X};
+const _dbIndex=dbIndex;dbIndex=function(){const X=_dbIndex();if(!X.prodSk){X.prodSk={};RECIPES.forEach(r=>{if(!r.out)return;const k=r.out.toLowerCase();if(X.prodSk[k])return;const s=(r.sk||[]).find(x=>x.xp>0)||(r.sk||[])[0];if(s)X.prodSk[k]=s.n})}if(!X.useSk){const C={};RECIPES.forEach(r=>{const s=(r.sk||[]).find(x=>x.xp>0)||(r.sk||[])[0];if(!s)return;(r.mats||[]).forEach(m=>{const k=m.n.toLowerCase();const o=C[k]||(C[k]={});o[s.n]=(o[s.n]||0)+1})});
+  X.useSk={};for(const [k,o] of Object.entries(C))X.useSk[k]=Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]}return X};
 const _dbRow=dbRow;dbRow=function(id){const r=_dbRow(id);const X=dbIndex();r.skill=X.prodSk[r.name.toLowerCase()]?(SKFR[X.prodSk[r.name.toLowerCase()]]||X.prodSk[r.name.toLowerCase()]):'—';r.cat=itemCat(r.m);return r};
 DB_COLS.splice(2,0,['cat','Catégorie','base',r=>esc(r.cat),'Déduite du nom et des recettes'],['skill','Fabriqué par','rec',r=>esc(r.skill),'Métier de la recette qui le produit']);
 DB_SETS.prix[2].unshift('cat');DB_SETS.rec[2].push('skill');DB_SETS.tout[2]=DB_COLS.map(c=>c[0]);DB_SETS.tout[0]='🌐 Tout';DB_SETS.tout[1]='Toutes les colonnes ('+DB_COLS.length+')';
