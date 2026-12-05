@@ -384,7 +384,7 @@ body.compact .atl-mods{grid-template-columns:1fr}
 <body>
 <header id="hd">
   <div class="bar">
-    <div class="logo"><button class="logo-b" data-tab="home" title="Accueil"><span class="logo-mark" aria-hidden="true">HC</span><span class="logo-t">HC Toolkit</span></button><small class="logo-s">Hardcore Worlds · <button class="linkish" id="changelog" title="Nouveautés">v2.2</button></small></div>
+    <div class="logo"><button class="logo-b" data-tab="home" title="Accueil"><span class="logo-mark" aria-hidden="true">HC</span><span class="logo-t">HC Toolkit</span></button><small class="logo-s">Hardcore Worlds · <button class="linkish" id="changelog" title="Nouveautés">v2.4</button></small></div>
     <div class="search"><input id="q" type="search" placeholder="Rechercher un objet…   ( / )" autocomplete="off"><button class="btn kbtn" id="palBtn" title="Aller n'importe où (Ctrl+K)">⌘K</button></div>
     <div class="ctrl">
       <span class="status" id="status">Chargement…</span>
@@ -2197,6 +2197,8 @@ function setLive(sec){liveSec=+sec;store.set('liveSec',liveSec);clearInterval(li
 function favRows(){const ids=[...favs].filter(id=>MAP[id]);hcwWant(ids);wantSpark(ids);return ids.map(id=>base(id))}
 
 const CHANGELOG=`<div class="dh"><h2>Nouveautés</h2><button class="btn" id="close">Fermer</button></div>
+ <div class="box"><h3>v2.4 « Tout voir » · 5 décembre 2026</h3><ul class="list"><li><span><b>🔎 Vérificateur & base</b> (Hôtel des ventes, en premier) : tape un objet, ton prix et la quantité → verdict ✔ / ⚠ / ✖ (prix haut/bas, moyennes, alch, PNJ, taxe, limite, volume). En dessous, les 4 682 objets du jeu avec 43 colonnes au chiffre près, triables, filtres (sans prix, prix périmé, dans mes banques…), jeux de colonnes et colonnes perso, export CSV pour Excel.</span></li><li><span><b>Courbe de la fiche</b> : 🟣 violet = tes échanges Flipping Utilities (triangles + ligne), 🔵 bleu = meilleures offres du carnet HCW Tool Kit, orange = plancher d'alch, doré = moyenne 24 h, gris = prix OSRS normal ; chaque couche se coche.</span></li><li><span><b>🧪 Calculateurs</b> : 🙏 Prière (chaque os × enterrer / autel doré / Ectofuntus / libation, gp par XP), ✨ Magie (enchantements, superheat, plank make… + 40 meilleurs high alch), ⛏️ Récolte (minerais, bûches, poissons, chinchompas, salamandres ; rythme modifiable), 📋 couverture des 24 compétences dans 🏆.</span></li></ul></div>
+ <div class="box"><h3>v2.3 « Calculateurs de métiers » · 23 novembre 2026</h3><ul class="list"><li><span><b>🧪 Calculateurs</b> (Métiers & XP) : un onglet par métier — 🍳 Cuisine (cru contre cuit, poissons, viandes, viandes de Hunter, % de brûlé), 🦋 Mix Hunter (+ « vendre crue, cuire ou mixer ? »), 🏹 Fletching, 💍 Artisanat, 🧪 Herblore, ⚒️ Forge, 🪚 Construction (⛵ pièces de navire), ⛵ Sailing, 🔥 Firemaking, 🔮 Runecraft et 🏆 Meilleur partout. Profils 💰 plus rentable / ⚡ plus rapide / 🟰 sans perte, intensité 😴 / 🙂 / 🔥, offres instantanées ou patientes : profit par action, gp/XP, actions, XP et or par heure, marché 24 h.</span></li></ul></div>
  <div class="box"><h3>v2.2 « Plan de sortie & XP en banque » · 21 novembre 2026</h3><ul class="list"><li><span><b>🧭 Plan de sortie</b> (🏦 Mon empire) : chaque objet de tes banques rangé en 🏪 PNJ (magasin, ventes par monde, mondes), ✨ alch, 🔨 transformer, 📈 GE ou N/A, avec le gain par rapport au GE et le perso qui l'a.</span></li>
   <li><span><b>🧮 XP en banque</b> (Métiers & XP) : l'XP qui dort par compétence, ce qu'il faudrait acheter pour aller plus loin, et quel perso en profiterait le plus.</span></li></ul></div>
  <div class="box"><h3>v2.1 « Espaces » · 21 novembre 2026</h3><ul class="list"><li><span><b>Menu de gauche en espaces</b> (Hôtel des ventes, PNJ, Transformer, Quêtes & guides, Métiers & XP…) : un seul ouvert à la fois, icônes du jeu, style des panneaux du jeu.</span></li>
@@ -3169,6 +3171,7 @@ VIEWS.clues={label:'Clue scrolls 🗺️',custom:true,render:()=>renderClues()};
 {const st=document.createElement('style');st.textContent=`.eqgrid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:14px;margin-top:14px}@media(max-width:900px){.eqgrid{grid-template-columns:minmax(0,1fr)}}.eqgrid>section{min-width:0}
 .eqdoll{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.eqdoll>div{min-height:10px}.eqs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--muted);font-size:11px;cursor:pointer;text-align:center}
 .eqs img{max-height:32px;max-width:40px}.eqs span{line-height:1.15;word-break:break-word}.eqs.on{border-color:var(--gold);color:var(--fg)}
+.cx-tabs,.cx-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cx-t td .it img{height:22px}
 .eqt{width:100%;border-collapse:collapse;font-size:12.5px}.eqt td.small{white-space:nowrap}.eqt th,.eqt td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.eqt th.l,.eqt td.l{text-align:left}.eqt tr.sel{outline:1px solid var(--gold)}.eqt td img{height:22px;vertical-align:middle;margin-right:4px}
 .eqb{font-size:12px;border-collapse:collapse;margin:6px 0}.eqb td,.eqb th{padding:2px 6px;text-align:right}.eqplan{margin:6px 0 10px;padding-left:22px;line-height:1.9}.eqplan img{height:20px;vertical-align:middle}`;document.head.appendChild(st)}
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='ideaIn'&&e.key==='Enter'){e.preventDefault();const b=$('#ideaAdd');if(b)b.click()}});
@@ -4362,7 +4365,481 @@ NEWTABS.add('xpbank');
 {const s=SPACES.find(x=>x[0]==='skill');if(s&&!s[3].includes('xpbank'))s[3].push('xpbank');const g=GROUPS.find(x=>x[0]==='skill');if(g&&!g[2].includes('xpbank'))g[2].push('xpbank');TAB_ICO.xpbank='Stats_icon.png'}
 document.addEventListener('change',e=>{if(tab==='xpbank'&&e.target.id==='xbSrc'){xb.src=e.target.value;xbSave();render()}});
 document.addEventListener('click',e=>{if(tab!=='xpbank')return;const t=e.target.closest('[data-xbsk],[data-xba]');if(!t)return;if(t.dataset.xbsk){xb.open=t.dataset.xbsk;xbSave();render();return}xb.open=null;xbSave();render()});
+/* 2.3 — 🧪 Calculateurs de métiers : cru vs cuit, mix Hunter, Fletching, Artisanat, Herblore, Forge, Construction (+ navires), Sailing, Firemaking, Runecraft */
+const CX_TABS=[['cook','🍳 Cuisine','Cooking'],['mix','🦋 Mix Hunter',null],['fletch','🏹 Fletching','Fletching'],['craft','💍 Artisanat','Crafting'],['herb','🧪 Herblore','Herblore'],
+  ['smith','⚒️ Forge','Smithing'],['cons','🪚 Construction','Construction'],['sail','⛵ Sailing','Sailing'],['fm','🔥 Firemaking','Firemaking'],['rc','🔮 Runecraft','Runecraft'],['best','🏆 Meilleur partout',null]];
+const CX_INT={afk:{l:'😴 AFK',eff:.7,bank:12,tip:'Tu regardes ailleurs : 70 % du rythme maximum, 12 s par passage en banque'},normal:{l:'🙂 Normal',eff:.85,bank:8,tip:'85 % du rythme maximum, 8 s par banque'},hard:{l:'🔥 Intense',eff:.97,bank:5,tip:'Tu cliques dès que possible : 97 %, 5 s par banque (bank preset)'}};
+const CX_PROF={gp:['💰 Plus rentable','Trié par gp par heure'],xp:['⚡ Plus rapide','Trié par XP par heure, sans dépasser ton budget gp/XP'],safe:['🟰 Sans perte','XP par heure le plus haut parmi ce qui ne coûte rien']};
+let cx=Object.assign({t:'cook',prof:'gp',int:'normal',mine:false,budget:10,burn:0,q:'',minVol:100,offer:'now',ship:false},store.get('cx',{}));
+function cxSave(){store.set('cx',cx)}
+const CX_STACK=/^(coins|feathers?|.*arrowtips?|.*arrowheads?|.*dart tip|.*bolts? ?\(unf\)|.*bolt tips|.*runes?|.*nails|.* rune|bow string|.*javelin heads?|.*arrow shafts?|headless arrow|.*essence \(noted\)|zulrah's scales|.*cannonball)$/i;
+const CX_SHIP=/\b(keel|hull|helm|sails?|ship|boat|figurehead|cannon(?!ball)|hook|deck|mast|rigging|trawling net|salvag)/i;
+/* moyennes 24 h quand elles existent : un seul échange isolé ne fait pas le prix */
+const cxHL=id=>{const l=LAT[id],d=D24[id]||{};if(!l)return null;return{hi:d.avgHighPrice||l.high||l.low,lo:d.avgLowPrice||l.low||l.high}};
+const cxBuy=id=>{const p=cxHL(id);if(!p)return null;return cx.offer==='now'?p.hi:p.lo};
+const cxSell=id=>{const p=cxHL(id);if(!p)return null;return geNet(cx.offer==='now'?p.lo:p.hi)};
+const cxVol=id=>{const d=D24[id]||{};return (d.highPriceVolume||0)+(d.lowPriceVolume||0)};
+function cxRow(r,ri,skill,o){o=o||{};
+  if(r.oneOff||!r.mats.length)return null;if(/^burnt /i.test(r.out||''))return null;
+  const s=skill?(r.sk||[]).find(x=>x.n===skill&&x.xp>0):null;if(skill&&!s)return null;
+  const xp=s?s.xp:(r.sk||[]).reduce((a,x)=>a+(x.xp||0),0);const lvl=s?s.l:Math.max(1,...(r.sk||[]).map(x=>x.l||1));
+  const places=(r.fac||'').split(/,|·/).map(x=>x.trim()).filter(Boolean);const safe=places.filter(x=>!DANGER.test(x));
+  if(DANGER.test((r.out||r.nm)+' '+(r.sub||''))||(places.length&&!safe.length))return null; // pas de Wilderness
+  let cost=0,mvol=Infinity,slots=0;const parts=[];
+  for(const m of r.mats){const n=m.n.toLowerCase();if(n==='coins'){cost+=m.q;parts.push(gp(m.q)+' gp');continue}
+    const id=BYNAME[n];const p=id&&cxBuy(id);if(!p)return null;cost+=m.q*p;parts.push((m.q>1?m.q+'× ':'')+m.n);mvol=Math.min(mvol,cxVol(id)/m.q);if(!CX_STACK.test(m.n))slots+=m.q}
+  const consumed=!r.out||r.mats.some(m=>m.n.toLowerCase()===(r.out||'').toLowerCase());
+  const oid=!consumed&&BYNAME[(r.out||'').toLowerCase()];const sp=oid?cxSell(oid):null;
+  // meubles de la maison (outils exactement « Saw, Hammer », durée connue) ou pièces de bateau (« Boat schematics ») : construits pour l'XP, rien à revendre.
+  // Écartés : constructions uniques (Museum Camp, STASH, emplacements « space »…)
+  const boat=/boat schematic/i.test(r.fac||'');const built=!!r.out&&!consumed&&!oid&&skill==='Construction'&&(boat||((r.fac||'').trim()==='Saw, Hammer'&&r.ticks>0));
+  if(r.out&&!consumed&&!sp&&!built)return null; // produit sans prix : impossible à chiffrer
+  if(consumed&&skill!=='Firemaking'&&skill!=='Prayer')return null; // réparations, ponts… : pas une méthode
+  const raw=r.mats.some(m=>/^raw /i.test(m.n));const burn=(skill==='Cooking'&&raw)?Math.min(100,Math.max(0,+cx.burn||0))/100:0;
+  const rev=sp?sp*r.oq*(1-burn):0;const profit=rev-cost;const xpA=xp*(1-burn);
+  const I=CX_INT[cx.int]||CX_INT.normal;let tk=Math.max(2,r.ticks||3);if(skill==='Cooking'&&raw&&r.mats.length===1)tk=Math.max(4,tk); // le wiki note parfois 1 tick (1re action) : la cadence réelle est de 4 ticks
+  const per=slots?Math.max(1,Math.floor(27/slots)):1e4;const invT=per*tk*0.6+(slots?I.bank:0);let aph=per/invT*3600*I.eff;
+  const ovol=oid?cxVol(oid):null;const aph0=aph;
+  // en une heure tu ne peux pas raisonnablement acheter ou vendre plus de ~10 % de ce que le GE échange en 24 h
+  const cap=Math.min(ovol!=null?ovol*0.1/r.oq:Infinity,isFinite(mvol)?mvol*0.1:Infinity);const thin=cap<aph0;aph=Math.min(aph0,cap);
+  return {ri,r,aph0,built,boat,label:(r.out||r.nm)+(r.sub?' ('+r.sub+')':''),out:r.out,oid,lvl,xp:xpA,xp0:xp,cost,rev,sp,profit,gpxp:xpA?-profit/xpA:null,aph,xph:aph*xpA,gph:aph*profit,
+    tickGuess:!r.ticks,mats:parts.join(' + '),ovol,mvol:isFinite(mvol)?mvol:null,thin,ship:boat||CX_SHIP.test((r.out||'')+' '+(r.fac||'')),burn,
+    other:(r.sk||[]).filter(x=>x.n!==skill&&x.xp>0).map(x=>'+'+x.xp+' '+(SKFR[x.n]||x.n)).join(', '),miss:(r.sk||[]).filter(x=>plvl(x.n)<x.l).map(x=>(SKFR[x.n]||x.n)+' '+x.l)}}
+function cxRows(skill,pred){const out=[],seen=new Set();RECIPES.forEach((r,ri)=>{if(pred&&!pred(r))return;const x=cxRow(r,ri,skill);if(!x)return;
+    const sig=x.label+'|'+x.mats;if(seen.has(sig))return;seen.add(sig);out.push(x)});return out}
+function cxFilter(rows){const q=norm(cx.q||'');return rows.filter(x=>(!cx.mine||!x.miss.length)&&(!q||norm(x.label+' '+x.mats).includes(q))&&(x.ovol==null||x.ovol>=(+cx.minVol||0))&&(x.mvol==null||x.mvol>=(+cx.minVol||0))&&x.aph>=30&&(!cx.ship||x.ship))}
+function cxSort(rows){const P=cx.prof;let R=rows.slice();
+  if(P==='gp')R.sort((a,b)=>b.gph-a.gph);
+  else if(P==='xp'){R=R.filter(x=>x.gpxp==null||x.gpxp<=(+cx.budget||0));R.sort((a,b)=>b.xph-a.xph)}
+  else{R=R.filter(x=>x.profit>=0);R.sort((a,b)=>b.xph-a.xph)}
+  return R}
+const cxG=v=>v==null?'–':`<b class="${v>=0?'up':'down'}">${v>0?'+':''}${gp(v)}</b>`;
+function cxTable(rows,skill,opt){opt=opt||{};const lv=skill?plvl(skill):99;
+  const hC=opt.cook?'Cru (achat)':opt.mix?'Viande + bocal':'Coût matières',hR=opt.cook?'Cuit (revente)':opt.mix?'Mix (revente)':'Revente';
+  return `<div class="tablewrap"><table class="eqt cx-t"><thead><tr><th class="l">${opt.mix?'Mix':'Produit'}</th><th>Niv.</th><th>XP</th><th>${hC}</th><th>${hR}</th><th title="Revente − coût, taxe GE déduite">Profit / action</th><th title="Négatif = tu gagnes de l'or en montant">gp / XP</th><th title="Rythme réaliste avec ton intensité et les passages en banque">Actions / h</th><th>XP / h</th><th>gp / h</th><th title="Échanges sur 24 h : produit / ingrédient le plus rare (en actions)">Marché 24 h</th></tr></thead><tbody>
+  ${rows.length?rows.map(x=>`<tr data-rec="${x.ri}" style="cursor:pointer" class="${x.lvl>lv||x.miss.length?'lock':''}" title="Clique : détail de la recette"><td class="l"><span class="it" style="min-width:0">${x.oid&&MAP[x.oid]?`<img src="${icon(MAP[x.oid])}" alt="" loading="lazy">`:''}<span><b>${esc(x.label)}</b>${x.ship?` <span class="pill" title="${x.boat?'Pièce de ton bateau : une fois par bateau, pas une méthode à répéter':'Pièce de navire'}">⛵ ${x.boat?'bateau (1 fois)':'navire'}</span>`:''}${x.thin?' <span class="pill warn" title="Le GE n\'échange pas assez pour tenir ce rythme : actions/h plafonnées à 10 % du volume du jour (sans plafond : ${gp(x.aph0)}/h)">plafonné par le marché</span>':''}<br><span class="mut small">${esc(x.mats)}${x.other?' · '+esc(x.other):''}</span>${x.miss.length?`<br><span class="down small">Requis : ${esc(x.miss.join(', '))}</span>`:''}</span></span></td>
+   <td class="num">${x.lvl}</td><td class="num">${x.xp0?nf.format(x.xp0):'0'}</td><td class="num">${gp(x.cost)}</td><td class="num">${x.sp?gp(x.rev):`<span class="mut">${x.built?'construit':'consommé'}</span>`}</td><td class="num">${cxG(x.profit)}</td><td class="num">${x.xp?gpxpFmt(x.gpxp):'–'}</td>
+   <td class="num">${gp(x.aph)}${x.tickGuess?' <span class="mut" title="Durée d\'action inconnue du wiki : estimée">≈</span>':''}</td><td class="num"><b>${gp(x.xph)}</b></td><td class="num">${cxG(x.gph)}</td><td class="num small">${x.ovol!=null?gp(x.ovol):'–'} / ${x.mvol!=null?gp(x.mvol):'–'}</td></tr>`).join('')
+  :`<tr><td colspan="11" class="empty">Rien avec ces réglages (N/A). Baisse « Marché min », décoche « à mon niveau » ou change de profil.</td></tr>`}</tbody></table></div>`}
+/* 🥩 viande crue de Hunter : vendre crue, cuire ou faire un mix */
+function cxMeat(){const mixes=cxRows(null,r=>/ mix \(2\)/i.test(r.out||'')&&r.mats.some(m=>/^raw /i.test(m.n)));
+  const meats={};mixes.forEach(x=>{const m=x.r.mats.find(mm=>/^raw /i.test(mm.n));if(!m)return;const k=m.n;const jar=x.r.mats.filter(mm=>mm!==m);
+    const jc=jar.reduce((a,mm)=>{const id=BYNAME[mm.n.toLowerCase()];return a+mm.q*(id?cxBuy(id)||0:0)},0);const val=x.rev-jc;
+    if(!meats[k]||val>meats[k].mix.v)meats[k]={n:k,mix:{v:val,l:x.label}}});
+  return Object.values(meats).map(o=>{const id=BYNAME[o.n.toLowerCase()];o.raw=id?cxSell(id):null;o.id=id;
+    const ck=RECIPES.map((r,ri)=>r.mats.length===1&&r.mats[0].n===o.n&&r.out&&!/^burnt /i.test(r.out)?cxRow(r,ri,'Cooking'):null).filter(Boolean)[0];
+    o.cook=ck?ck.rev:null;o.cookN=ck?ck.out:null;const opts=[['Vendre crue',o.raw],['Cuire ('+(o.cookN||'?')+')',o.cook],['Mix : '+o.mix.l,o.mix.v]].filter(x=>x[1]!=null);
+    o.best=opts.sort((a,b)=>b[1]-a[1])[0];return o}).sort((a,b)=>(b.best?b.best[1]:0)-(a.best?a.best[1]:0))}
+function renderCx(){const host=hostBox();$('#filters').innerHTML='';$('#more').hidden=true;$('.tablewrap').hidden=true;$('#tbl thead').innerHTML='';$('#tbl tbody').innerHTML='';
+  $('#intro').textContent='Combien rapporte (ou coûte) chaque recette quand tu achètes les matières et revends le produit à l\'hôtel des ventes, avec l\'XP et l\'or par heure à ton rythme. Toutes les recettes du wiki, prix HC en direct.';
+  if(!RECIPES.length||!Object.keys(LAT).length){host.innerHTML='<section class="box"><p class="mut">Recettes ou prix pas encore chargés (N/A) : patiente quelques secondes.</p></section>';return}
+  const hasSail=cxRows('Sailing').length>0;
+  const tabs=CX_TABS.filter(t=>t[0]!=='sail'||hasSail);if(!tabs.some(t=>t[0]===cx.t))cx.t='cook';
+  const T=tabs.find(t=>t[0]===cx.t);const sk=T[2];
+  let h=`<section class="box"><div class="cx-tabs">${tabs.map(t=>`<button class="btn${t[0]===cx.t?' primary':''}" data-cxt="${t[0]}">${t[1]}</button>`).join('')}</div>
+   <div class="row cx-ctl" style="margin-top:8px">${Object.entries(CX_PROF).map(([k,v])=>`<button class="btn${cx.prof===k?' primary':''}" data-cxp="${k}" title="${v[1]}">${v[0]}</button>`).join('')}
+   <span class="mut">·</span>${Object.entries(CX_INT).map(([k,v])=>`<button class="btn${cx.int===k?' primary':''}" data-cxi="${k}" title="${v.tip}">${v.l}</button>`).join('')}</div>
+   <div class="row cx-ctl small" style="margin-top:6px"><label>Offres <select data-cxk="offer"><option value="now" ${cx.offer==='now'?'selected':''}>⚡ instantanées (achat haut, vente bas)</option><option value="slow" ${cx.offer==='slow'?'selected':''}>⏳ patientes (achat bas, vente haut)</option></select></label>
+   ${cx.prof==='xp'?`<label>Budget max <input type="number" data-cxk="budget" value="${cx.budget}" style="width:70px"> gp/XP</label>`:''}
+   ${cx.t==='cook'?`<label title="Ce que tu brûles à ton niveau (0 = tu ne brûles plus)">Brûlé <input type="number" min="0" max="100" data-cxk="burn" value="${cx.burn}" style="width:55px"> %</label>`:''}
+   <label title="Cache les produits trop peu échangés">Marché min <input type="number" min="0" data-cxk="minVol" value="${cx.minVol}" style="width:70px">/24 h</label>
+   <label><input type="checkbox" data-cxk="mine" ${cx.mine?'checked':''}> à mon niveau</label>
+   ${cx.t==='cons'?`<label><input type="checkbox" data-cxk="ship" ${cx.ship?'checked':''}> ⛵ navires seulement</label>`:''}
+   ${cx.t!=='best'?`<input data-cxk="q" placeholder="Filtrer (ex. shark, yew, rune)" value="${esc(cx.q||'')}" style="width:190px">`:''}</div></section>`;
+  if(cx.t==='best'){const S=CX_TABS.filter(t=>t[2]&&(t[0]!=='sail'||hasSail));const all=[];
+    h+=`<section class="box"><h3>${CX_PROF[cx.prof][0]} : le top 3 de chaque métier (${CX_INT[cx.int].l})</h3><div class="tablewrap"><table class="eqt"><thead><tr><th class="l">Métier</th><th class="l">1er</th><th class="l">2e</th><th class="l">3e</th></tr></thead><tbody>${S.map(t=>{const R=cxSort(cxFilter(cxRows(t[2])));R.slice(0,15).forEach(x=>all.push(Object.assign({sk:t[1]},x)));
+      const c=x=>x?`<span><b>${esc(x.label)}</b><br><span class="small">${gp(x.xph)} XP/h · ${cxG(x.gph)}/h</span></span>`:'<span class="mut">–</span>';
+      return `<tr><td class="l">${t[1]}</td><td class="l">${c(R[0])}</td><td class="l">${c(R[1])}</td><td class="l">${c(R[2])}</td></tr>`}).join('')}</tbody></table></div></section>`;
+    const top=cxSort(all).slice(0,20);h+=`<section class="box"><h3>Classement général (20 premiers, tous métiers)</h3>${cxTable(top,null)}</section>`;host.innerHTML=h;return}
+  if(cx.t==='mix'){const rows=cxSort(cxFilter(cxRows(null,r=>/ mix \(2\)/i.test(r.out||'')&&r.mats.some(m=>/^raw /i.test(m.n))))).slice(0,150);
+    const M=cxMeat();
+    h+=`<section class="box"><h3>🥩 Ta viande crue de Hunter : la vendre, la cuire ou en faire un mix ?</h3><div class="tablewrap"><table class="eqt"><thead><tr><th class="l">Viande crue</th><th>Vendre crue</th><th>Cuire et vendre</th><th class="l">Meilleur mix (valeur de la viande)</th><th class="l">👉 Meilleur choix</th></tr></thead><tbody>
+      ${M.length?M.map(o=>`<tr><td class="l"><span class="it" style="min-width:0">${o.id&&MAP[o.id]?`<img src="${icon(MAP[o.id])}" alt="" loading="lazy">`:''}${esc(o.n)}</span></td><td class="num">${gp(o.raw)}</td><td class="num">${o.cook!=null?gp(o.cook):'–'}</td><td class="l">${cxG(o.mix.v)} <span class="mut small">${esc(o.mix.l)}</span></td><td class="l"><b class="gold">${o.best?esc(o.best[0]):'–'}</b></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Aucun prix de viande (N/A)</td></tr>'}</tbody></table></div>
+      <p class="small mut">« Valeur de la viande » dans un mix = prix du mix (2 doses, taxe déduite) − prix du bocal de papillon. Il faut un pilon et mortier dans l'inventaire ; la viande cuite ne marche pas.</p></section>`;
+    h+=`<section class="box"><h3>🦋 Tous les mix Hunter (bocal de papillon + viande crue)</h3>${cxTable(rows,null,{mix:1})}</section>`;host.innerHTML=h;return}
+  let rows=cxRows(sk);const nAll=rows.length;rows=cxSort(cxFilter(rows));
+  const lv=plvl(sk);const best=rows[0];
+  h+=`<section class="box"><div class="fut-head"><img class="ri-ico" src="${skIcon(sk)}" alt=""><h3>${T[1]} — ${rows.length} recettes sur ${nAll} chiffrées · ton niveau ${lv} <button class="linkish" data-tab="prog">(changer)</button></h3></div>
+   ${best?`<p>👉 ${cx.prof==='gp'?'Le plus rentable':'Le plus rapide'}${cx.mine?' à ton niveau':''} : <b>${esc(best.label)}</b> — ${gp(best.xph)} XP/h, ${cxG(best.gph)} par heure (${gp(best.aph)} actions/h).</p>`:''}
+   ${cxTable(rows.slice(0,150),sk,{cook:cx.t==='cook'})}
+   <p class="small mut">Prix = moyennes 24 h. Rythme = durée d'action du wiki (2 ticks minimum, 4 pour cuire) × ton intensité + banque (27 places ; plumes, runes, clous, pointes comptent pour 0 place), plafonné à 10 % des échanges du jour. ${cx.t==='cook'?'Les viandes de Hunter et les poissons sont dedans ; mets ton % de brûlé. ':''}${cx.t==='smith'?'Forge à l\'enclume : la Blast Furnace (fondre les barres) a son propre rythme et ses frais. ':''}${cx.t==='cons'?'Meubles de la maison (POH) : comptés avec un passage « banque » par inventaire de planches, comme avec un majordome ; avec le majordome démoniaque et en Intense c\'est réaliste. ⛵ navire = pièce à revendre ; ⛵ bateau (1 fois) = amélioration de ton propre bateau (Boat schematics). ':''}Pas de Wilderness. Vérifie toujours le prix en jeu avant un gros achat.</p></section>`;
+  host.innerHTML=h}
+VIEWS.cx={label:'Calculateurs 🧪',custom:true,render:()=>renderCx()};
+MOVES.cx=['🧪 Choisis un métier','💰 Plus rentable ou ⚡ plus rapide, puis ton intensité','🛒 Achète les matières, fabrique, revends'];
+NEWTABS.add('cx');
+{const s=SPACES.find(x=>x[0]==='skill');if(s&&!s[3].includes('cx'))s[3].unshift('cx');const g=GROUPS.find(x=>x[0]==='skill');if(g&&!g[2].includes('cx'))g[2].unshift('cx');TAB_ICO.cx='Cooking_icon.png'}
+document.addEventListener('click',e=>{if(tab!=='cx')return;const t=e.target.closest('[data-cxt],[data-cxp],[data-cxi]');if(!t)return;
+  if(t.dataset.cxt)cx.t=t.dataset.cxt;if(t.dataset.cxp)cx.prof=t.dataset.cxp;if(t.dataset.cxi)cx.int=t.dataset.cxi;cxSave();render()});
+document.addEventListener('change',e=>{if(tab!=='cx')return;const k=e.target.dataset&&e.target.dataset.cxk;if(!k||k==='q')return;cx[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;cxSave();render()});
+document.addEventListener('input',e=>{if(tab!=='cx'||!(e.target.dataset&&e.target.dataset.cxk==='q'))return;cx.q=e.target.value;cxSave();clearTimeout(cxSave.t);cxSave.t=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=document.querySelector('[data-cxk="q"]');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250)});
 {const st=document.createElement('style');st.textContent=`.xb-t .ri-ico,.emp-plan img{width:20px;height:20px;vertical-align:middle;margin-right:5px}.emp-plan .pf-ctl{margin:6px 0}`;document.head.appendChild(st)}
+
+/* 2.4 « Tout voir » — 🔎 Vérificateur de prix + base complète de tous les objets (chaque colonne, chiffres exacts, export CSV),
+   courbes des addons dans la fiche (🟣 tes échanges Flipping Utilities, 🔵 carnet HCW Tool Kit, alch, OSRS normal),
+   calculateurs 🙏 Prière, ✨ Magie, ⛏️ Récolte et 📋 couverture des 24 compétences */
+const ex=n=>n==null||!isFinite(n)?'N/A':nf.format(Math.round(n));                       // chiffre exact, sans « k » ni « M »
+const ex1=n=>n==null||!isFinite(n)?'N/A':n.toLocaleString('fr-BE',{maximumFractionDigits:1});
+const exS=n=>n==null||!isFinite(n)?'N/A':`<b class="${n>0?'up':n<0?'down':'mut'}">${n>0?'+':''}${nf.format(Math.round(n))}</b>`;
+const midp=(a,b)=>a&&b?(a+b)/2:(a||b||null);
+let db=Object.assign({q:'',set:'prix',cols:null,sort:'v24',dir:-1,n:200,have:'all',mem:'all',minVol:0,pmin:'',pmax:'',vq:'',vp:'',vs:'buy',vn:1},store.get('db',{}));
+const dbSave=()=>store.set('db',db);
+/* index calculés une fois par chargement de prix */
+let DBX={at:-1};
+function dbIndex(){if(DBX.at===lastUpdate&&DBX.nTx===Object.keys(empTx).length&&DBX.nB===JSON.stringify(Object.keys(empBanks)).length)return DBX;
+  const prod={},use={},shopB={},tx={};
+  RECIPES.forEach(r=>{if(r.out){const k=r.out.toLowerCase();prod[k]=(prod[k]||0)+1}const seen=new Set();(r.mats||[]).forEach(m=>{const k=m.n.toLowerCase();if(seen.has(k))return;seen.add(k);use[k]=(use[k]||0)+1})});
+  SHOPS.forEach(s=>{if(!(s.price>0&&s.stock>0)||s.danger)return;const id=BYNAME[(s.item||'').toLowerCase()];if(id==null)return;if(!shopB[id]||s.price<shopB[id].price)shopB[id]={price:s.price,shop:s.shop,n:(shopB[id]?shopB[id].n:0)+1};else shopB[id].n++});
+  for(const [k,r] of Object.entries(empTx)){if(r[0]!==WORLD)continue;const id=r[2];const o=tx[id]||(tx[id]={n:0,bq:0,bv:0,sq:0,sv:0,last:0,lastP:null,lastB:null});o.n++;
+    if(r[4]){o.bq+=r[5];o.bv+=r[5]*r[6]}else{o.sq+=r[5];o.sv+=r[5]*r[6]}if(r[7]>o.last){o.last=r[7];o.lastP=r[6];o.lastB=!!r[4]}}
+  let stock={};try{stock=empStock()}catch(e){}
+  DBX={at:lastUpdate,nTx:Object.keys(empTx).length,nB:JSON.stringify(Object.keys(empBanks)).length,prod,use,shopB,tx,stock,sell:new Map()};return DBX}
+function dbShopSell(id){const X=dbIndex();if(X.sell.has(id))return X.sell.get(id);let best=null;
+  try{for(const s of empShopsFor(id).slice(0,3)){const p=empNpcPrice(s,id,0);if(p!=null&&(!best||p>best.p))best={p,shop:s}}}catch(e){}X.sell.set(id,best);return best}
+function dbRow(id){const m=MAP[id],l=LAT[id]||{},h=H1[id]||{},d=D24[id]||{},o=OS_LAT[id]||{},X=dbIndex(),now=Date.now()/1000,k=m.name.toLowerCase();
+  const hi=l.high||null,lo=l.low||null,a24=midp(d.avgHighPrice,d.avgLowPrice),a1=midp(h.avgHighPrice,h.avgLowPrice);
+  const v24=(d.highPriceVolume||0)+(d.lowPriceVolume||0),v1=(h.highPriceVolume||0)+(h.lowPriceVolume||0);
+  const lastT=Math.max(l.highTime||0,l.lowTime||0);const age=lastT?now-lastT:null;
+  const margin=hi&&lo?geNet(hi)-lo:null;const alch=m.highalch&&hi?m.highalch-hi-natPrice:null;
+  const sb=X.shopB[id]||null,t=X.tx[id]||null,st=X.stock[id]||null;const os=o.low||o.high||null;
+  return{id:+id,m,name:m.name,mem:!!m.members,hi,lo,a24,a1,aH:d.avgHighPrice||null,aL:d.avgLowPrice||null,v24,v1,hv:d.highPriceVolume||0,lv:d.lowPriceVolume||0,
+    hiAge:l.highTime?now-l.highTime:null,loAge:l.lowTime?now-l.lowTime:null,age,chg:a1&&a24?(a1-a24)/a24*100:null,
+    margin,mpct:margin!=null&&lo?margin/lo*100:null,limit:m.limit||null,value:m.value??null,ha:m.highalch||null,la:m.lowalch||null,alch,
+    shopP:sb?sb.price:null,shopN:sb?sb.shop:null,shops:sb?sb.n:0,shopVsGe:sb&&hi?hi-sb.price:null,
+    os,osRatio:os&&(lo||hi)?os/(lo||hi):null,prod:X.prod[k]||0,use:X.use[k]||0,
+    bank:st?st.q:null,bankV:st&&(lo||hi)?st.q*(lo||hi):null,txN:t?t.n:null,txB:t&&t.bq?t.bv/t.bq:null,txS:t&&t.sq?t.sv/t.sq:null,
+    txP:t&&t.bq&&t.sq?Math.min(t.bq,t.sq)*(t.sv/t.sq-t.bv/t.bq):null,txLast:t?t.last/1000:null,txLastP:t?t.lastP:null,
+    bid:hcwOf(id,'bestBid'),ask:hcwOf(id,'bestAsk'),dVol:st&&v24?st.q/v24:null,day:margin!=null&&m.limit?margin*Math.min(m.limit*6,Math.min(d.highPriceVolume||0,d.lowPriceVolume||0)):null}}
+const fresh=a=>a==null?'<span class="mut">jamais</span>':`<span class="${a<3600?'up':a<86400?'gold':'down'}" title="${a<3600?'Frais':a<86400?'Moins d\'un jour':'Périmé : plus d\'un jour sans échange'}">${ago(Date.now()/1000-a)}</span>`;
+/* [clé, titre, groupe, format, infobulle] — la valeur triée est r[clé] */
+const DB_COLS=[
+ ['id','ID','base',r=>r.id,'Identifiant de l\'objet dans le jeu'],
+ ['mem','Membre','base',r=>r.mem?'⭐':'F2P','⭐ = membres'],
+ ['hi','Prix haut','prix',r=>ex(r.hi),'Dernier échange au prix haut = ce que tu paies pour acheter tout de suite'],
+ ['lo','Prix bas','prix',r=>ex(r.lo),'Dernier échange au prix bas = ce que tu touches en vendant tout de suite'],
+ ['age','Dernier échange','prix',r=>fresh(r.age),'Vert < 1 h · doré < 1 jour · rouge = plus d\'un jour (prix peut-être périmé)'],
+ ['hiAge','Âge prix haut','prix',r=>fresh(r.hiAge),''],['loAge','Âge prix bas','prix',r=>fresh(r.loAge),''],
+ ['a1','Moy. 1 h','prix',r=>ex1(r.a1),'Moyenne (haut + bas) de la dernière heure'],
+ ['a24','Moy. 24 h','prix',r=>ex1(r.a24),'Moyenne glissante réelle des 24 dernières heures (calculée par l\'outil, pas l\'API périmée)'],
+ ['aH','Moy. haute 24 h','marche',r=>ex1(r.aH),''],['aL','Moy. basse 24 h','marche',r=>ex1(r.aL),''],
+ ['chg','Var. 1 h / 24 h','prix',r=>`<span class="${cls(r.chg)}">${pct(r.chg)}</span>`,''],
+ ['margin','Écart (taxe déduite)','marche',r=>exS(r.margin),'Prix haut (après taxe en OSRS normal) − prix bas'],['mpct','Écart %','marche',r=>`<span class="${cls(r.mpct)}">${pct(r.mpct)}</span>`,''],
+ ['v1','Vol. 1 h','marche',r=>ex(r.v1),''],['v24','Vol. 24 h','prix',r=>ex(r.v24),'Unités échangées sur 24 h'],['hv','Achats 24 h','marche',r=>ex(r.hv),'Unités achetées au prix haut'],['lv','Ventes 24 h','marche',r=>ex(r.lv),'Unités vendues au prix bas'],
+ ['limit','Limite 4 h','prix',r=>ex(r.limit),'Limite d\'achat au GE par perso toutes les 4 h'],['day','Potentiel flip / jour','marche',r=>exS(r.day),'Écart × min(limite × 6, achats, ventes) sur 24 h'],
+ ['value','Valeur magasin','alch',r=>ex(r.value),'Valeur de base du jeu (sert aux prix des PNJ)'],['ha','High alch','alch',r=>ex(r.ha),''],['la','Low alch','alch',r=>ex(r.la),''],
+ ['alch','Profit high alch','alch',r=>exS(r.alch),'High alch − prix haut − nature rune'],
+ ['shopP','PNJ le moins cher','alch',r=>r.shopP==null?'<span class="mut">–</span>':`${ex(r.shopP)} <span class="mut small">${esc(r.shopN)}${r.shops>1?' +'+(r.shops-1):''}</span>`,'Le moins cher des PNJ qui le vendent (stock > 0, hors Wilderness)'],
+ ['shopVsGe','GE − PNJ','alch',r=>exS(r.shopVsGe),'Positif = moins cher au PNJ qu\'au GE'],
+ ['os','Prix OSRS normal','osrs',r=>ex(r.os),'Dernier prix bas (ou haut) sur le jeu normal'],['osRatio','OSRS ÷ HC','osrs',r=>r.osRatio==null?'N/A':ex1(r.osRatio)+' ×',''],
+ ['prod','Recettes qui le font','rec',r=>r.prod||'–',''],['use','Recettes qui l\'utilisent','rec',r=>r.use||'–','Ouvre la fiche : « Ce que tu peux fabriquer avec »'],
+ ['bank','🟣 En banque','mes',r=>r.bank==null?'<span class="mut">–</span>':ex(r.bank),'Total de tes persos (plugin Data Export, Mon empire)'],['bankV','🟣 Valeur banque','mes',r=>ex(r.bankV),''],
+ ['dVol','🟣 Jours de volume','mes',r=>r.dVol==null?'–':ex1(r.dVol),'Ton stock ÷ échanges sur 24 h : au-dessus de 1, vends en plusieurs jours'],
+ ['txN','🟣 Mes échanges','mes',r=>r.txN==null?'<span class="mut">–</span>':ex(r.txN),'Plugin Flipping Utilities (Mon empire)'],['txB','🟣 Mon achat moyen','mes',r=>ex1(r.txB),''],['txS','🟣 Ma vente moyenne','mes',r=>ex1(r.txS),''],
+ ['txP','🟣 Mon profit réalisé','mes',r=>exS(r.txP),'(vente moyenne − achat moyen) × quantité achetée ET revendue'],['txLastP','🟣 Mon dernier prix','mes',r=>ex(r.txLastP),''],['txLast','🟣 Mon dernier échange','mes',r=>r.txLast?ago(r.txLast):'–',''],
+ ['bid','🔵 Meilleure offre d\'achat','mes',r=>r.bid==null?'<span class="mut">…</span>':ex(r.bid),'Carnet HCW Tool Kit (offres des joueurs qui ont le plugin)'],['ask','🔵 Meilleure offre de vente','mes',r=>r.ask==null?'<span class="mut">…</span>':ex(r.ask),'Carnet HCW Tool Kit']];
+const DB_SETS={prix:['🔎 Prix','Le vérificateur : prix exacts, fraîcheur, moyennes, volume',['mem','hi','lo','age','a1','a24','chg','v24','limit','ha','shopP']],
+  marche:['📈 Marché','Pour flipper',['hi','lo','margin','mpct','aH','aL','hv','lv','v1','v24','limit','day','age']],
+  alch:['🔥 Alch & PNJ','Planchers et sorties garanties',['hi','lo','value','ha','la','alch','shopP','shopVsGe','v24']],
+  osrs:['⇔ HC / OSRS','Comparer les deux jeux',['hi','lo','os','osRatio','v24']],
+  mes:['🟣🔵 Mes données','Ce qui vient de tes addons',['lo','bank','bankV','dVol','txN','txB','txS','txP','txLastP','txLast','bid','ask']],
+  rec:['🔨 Recettes','Combien de recettes le fabriquent ou l\'utilisent',['hi','lo','prod','use','v24']],
+  tout:['🌐 Tout','Toutes les colonnes ('+DB_COLS.length+')',DB_COLS.map(c=>c[0])]};
+const dbCols=()=>{const keys=db.set==='perso'&&db.cols&&db.cols.length?db.cols:(DB_SETS[db.set]||DB_SETS.prix)[2];return keys.map(k=>DB_COLS.find(c=>c[0]===k)).filter(Boolean)};
+function dbAll(){const q=norm(db.q.trim());const qn=/^\d+$/.test(q)?+q:null;const pmin=db.pmin===''?null:+db.pmin,pmax=db.pmax===''?null:+db.pmax;
+  const R=[];for(const id of Object.keys(MAP)){const m=MAP[id];if(q&&!(qn!=null?+id===qn:norm(m.name).includes(q)))continue;if(db.mem==='f2p'&&m.members)continue;if(db.mem==='p2p'&&!m.members)continue;
+    const r=dbRow(id);const p=r.hi||r.lo;
+    if(db.have==='price'&&!p)continue;if(db.have==='none'&&p)continue;if(db.have==='mine'&&r.bank==null&&r.txN==null)continue;if(db.have==='stale'&&!(r.age==null||r.age>86400))continue;
+    if(+db.minVol&&r.v24<+db.minVol)continue;if(pmin!=null&&!(p>=pmin))continue;if(pmax!=null&&!(p<=pmax))continue;R.push(r)}
+  const k=db.sort,dir=db.dir;R.sort((a,b)=>{const x=a[k],y=b[k];const nx=x==null||x===''||(typeof x==='number'&&!isFinite(x)),ny=y==null||y===''||(typeof y==='number'&&!isFinite(y));
+    if(nx&&ny)return a.name.localeCompare(b.name);if(nx)return 1;if(ny)return -1;if(typeof x==='string')return dir*x.localeCompare(y);return dir*((x>y)-(x<y))});return R}
+/* ✔ / ⚠ / ✖ : le prix que tu comptes mettre est-il bon ? */
+function dbVerdict(){const id=BYNAME[(db.vq||'').trim().toLowerCase()];if(!id||!MAP[id])return db.vq?'<p class="mut">Objet inconnu : choisis un nom dans la liste.</p>':'';
+  const r=dbRow(id),p=+db.vp,n=Math.max(1,+db.vn||1),buy=db.vs==='buy',L=[];
+  const head=`<div class="kv"><div><span>Prix haut (achat immédiat)</span><b>${ex(r.hi)}</b></div><div><span>Prix bas (vente immédiate)</span><b>${ex(r.lo)}</b></div><div><span>Moyenne 24 h</span><b>${ex1(r.a24)}</b></div><div><span>Moyenne 1 h</span><b>${ex1(r.a1)}</b></div>
+    <div><span>Dernier échange</span><b>${fresh(r.age)}</b></div><div><span>Vol. 24 h</span><b>${ex(r.v24)}</b></div><div><span>Limite 4 h</span><b>${ex(r.limit)}</b></div><div><span>High alch</span><b>${ex(r.ha)}</b></div>
+    ${r.shopP!=null?`<div><span>PNJ ${esc(r.shopN)}</span><b>${ex(r.shopP)}</b></div>`:''}${WORLD==='hc'&&r.os?`<div><span>OSRS normal</span><b>${ex(r.os)}</b></div>`:''}${r.bid!=null?`<div><span>🔵 Meilleure offre d'achat</span><b>${ex(r.bid)}</b></div>`:''}${r.ask!=null?`<div><span>🔵 Meilleure offre de vente</span><b>${ex(r.ask)}</b></div>`:''}</div>`;
+  if(!(p>0))return `<h3 class="wt"><img class="ri-ico" src="${icon(r.m)}" alt=""> ${esc(r.name)} <button class="linkish" data-item="${r.id}">fiche + courbe</button></h3>${head}<p class="mut">Tape un prix pour avoir le verdict.</p>`;
+  let v='ok';const say=(lvl,t)=>{L.push([lvl,t]);if(lvl==='ko'||(lvl==='warn'&&v==='ok'))v=lvl};const ref=r.a24||midp(r.hi,r.lo);
+  if(!r.hi&&!r.lo)say('warn','Aucun prix sur le GE de ce monde (N/A) : impossible de juger.');
+  if(r.age!=null&&r.age>86400)say('warn',`Dernier échange il y a ${ago(Date.now()/1000-r.age)} : marché presque mort, le prix affiché peut être faux.`);
+  if(buy){
+    if(r.hi&&p>r.hi*1.02)say('ko',`Tu paies ${pct((p-r.hi)/r.hi*100)} au-dessus du dernier prix d'achat (${ex(r.hi)}) : ${ex((p-r.hi)*n)} gp jetés sur ${ex(n)}.`);
+    else if(r.hi&&p>=r.hi)say('ok','Au prix d\'achat immédiat (ou juste au-dessus) : l\'offre devrait passer tout de suite.');
+    else if(r.lo&&p>=r.lo)say('ok',`Entre le prix bas et le prix haut : offre patiente, ${r.hi?ex(r.hi-p)+' gp':'quelques gp'} de moins par unité qu'en achat immédiat.`);
+    else if(r.lo)say('warn',`Sous le prix bas (${ex(r.lo)}) : ça ne passera que si le prix chute.`);
+    if(ref&&p>ref*1.1)say('warn',`${pct((p-ref)/ref*100)} au-dessus de la moyenne 24 h (${ex1(ref)}).`);
+    if(r.shopP!=null&&r.shopP<p)say('warn',`${esc(r.shopN)} le vend ${ex(r.shopP)} : ${ex(p-r.shopP)} gp de moins par unité (le prix du PNJ monte à chaque achat).`);
+    if(r.ha&&natPrice&&p<r.ha-natPrice)say('ok',`Sous la valeur d'alch (${ex(r.ha-natPrice)} après nature rune) : tu ne peux presque pas perdre.`);
+    if(r.limit&&n>r.limit)say('warn',`${ex(n)} > limite de ${ex(r.limit)} par 4 h : ${Math.ceil(n/r.limit)} fenêtres de 4 h, ou plusieurs persos.`);
+  }else{const net=geNet(p);
+    if(r.lo&&p<r.lo*0.98)say('ko',`Tu vends ${pct((p-r.lo)/r.lo*100)} sous le dernier prix de vente (${ex(r.lo)}) : ${ex((r.lo-p)*n)} gp laissés sur la table.`);
+    else if(r.lo&&p<=r.lo)say('ok','Au prix de vente immédiate : ça part tout de suite.');
+    else if(r.hi&&p<=r.hi)say('ok',`Entre le prix bas et le prix haut : vente patiente, +${ex(p-(r.lo||p))} gp par unité.`);
+    else if(r.hi)say('warn',`Au-dessus du prix haut (${ex(r.hi)}) : ça ne partira que si le prix monte.`);
+    if(TAXED)say('ok',`Taxe GE : tu touches ${ex(net)} par unité (${ex(p-net)} de taxe).`);
+    if(r.ha&&natPrice&&r.ha-natPrice>net)say('ko',`L'alchimie paie plus : ${ex(r.ha-natPrice)} par unité après la nature rune.`);
+    const sh=dbShopSell(r.id);if(sh&&sh.p>net)say('ko',`${esc(sh.shop)} le rachète ${ex(sh.p)} (1er exemplaire) : mieux que ta vente.`);
+    if(r.v24&&n>r.v24*0.25)say('warn',`${ex(n)} unités = ${pct(n/r.v24*100).replace('+','')} des échanges du jour : vends en plusieurs fois.`);}
+  const ico={ok:'✔',warn:'⚠',ko:'✖'},col={ok:'up',warn:'gold',ko:'down'};
+  return `<h3 class="wt"><img class="ri-ico" src="${icon(r.m)}" alt=""> ${esc(r.name)} <button class="linkish" data-item="${r.id}">fiche + courbe</button></h3>${head}
+   <p style="font-size:1.15em"><b class="${col[v]}">${ico[v]} ${v==='ok'?'Bon prix':v==='warn'?'À vérifier':'Mauvais prix'}</b> — ${buy?'achat':'vente'} de ${ex(n)} × ${ex(p)} = <b>${ex(p*n)}</b> gp${!buy&&TAXED?` (net ${ex(geNet(p)*n)})`:''}${ref?` · moyenne 24 h × ${ex(n)} = ${ex(ref*n)}`:''}</p>
+   <ul class="dbv">${L.map(([l,t])=>`<li><b class="${col[l]}">${ico[l]}</b> ${t}</li>`).join('')}</ul>`}
+function dbCsv(){const R=dbAll(),C=DB_COLS;const num=v=>v==null||(typeof v==='number'&&!isFinite(v))?'':typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[['Objet'].concat(C.map(c=>c[1].replace(/[🟣🔵]/gu,'').trim())).join(';')].concat(R.map(r=>[num(r.name)].concat(C.map(c=>num(c[0]==='mem'?(r.mem?'membre':'F2P'):c[0]==='shopP'&&r.shopP!=null?r.shopP:r[c[0]]))).join(';')));
+  const b=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`hc-toolkit-base-${WORLD}-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return R.length}
+function renderDb(){const host=hostBox();$('#filters').innerHTML='';$('#more').hidden=true;$('.tablewrap').hidden=true;$('#tbl thead').innerHTML='';$('#tbl tbody').innerHTML='';
+  $('#intro').textContent='Tous les objets du jeu, toutes les données que l\'outil connaît, chiffres exacts. Rien n\'est caché : sans donnée → N/A. Clique un en-tête pour trier, une ligne pour la fiche et la courbe.';
+  if(!Object.keys(MAP).length){host.innerHTML='<section class="box"><p class="mut">Objets pas encore chargés (N/A) : patiente quelques secondes.</p></section>';return}
+  const R=dbAll(),C=dbCols(),show=R.slice(0,db.n);hcwWant(show.slice(0,100).map(r=>r.id));
+  const nP=Object.keys(MAP).filter(i=>LAT[i]&&(LAT[i].high||LAT[i].low)).length;
+  let h=`<section class="box db-v"><h3>🔎 Vérificateur de prix</h3><div class="row cx-ctl"><input list="dbNames" data-dbk="vq" placeholder="Objet (ex. Shark)" value="${esc(db.vq)}" style="width:210px">
+    <select data-dbk="vs"><option value="buy" ${db.vs==='buy'?'selected':''}>J'achète</option><option value="sell" ${db.vs==='sell'?'selected':''}>Je vends</option></select>
+    <label>à <input type="number" min="0" data-dbk="vp" value="${esc(db.vp)}" style="width:110px"> gp</label><label>× <input type="number" min="1" data-dbk="vn" value="${esc(db.vn)}" style="width:90px"></label></div>
+    <datalist id="dbNames">${Object.values(MAP).map(m=>`<option value="${esc(m.name)}">`).join('')}</datalist><div id="dbVer">${dbVerdict()}</div></section>`;
+  h+=`<section class="box"><h3>🌐 Base complète — ${ex(R.length)} objets affichés sur ${ex(Object.keys(MAP).length)} (${ex(nP)} avec un prix ${WORLD_LABEL})</h3>
+   <div class="cx-tabs">${Object.entries(DB_SETS).map(([k,v])=>`<button class="btn${db.set===k?' primary':''}" data-dbset="${k}" title="${esc(v[1])}">${v[0]}</button>`).join('')}<button class="btn${db.set==='perso'?' primary':''}" data-dbset="perso" title="Tes colonnes, cochées ci-dessous">⚙ Mes colonnes</button></div>
+   ${db.set==='perso'?`<details open class="small"><summary>Colonnes (${(db.cols||[]).length})</summary><div class="db-cols">${DB_COLS.map(c=>`<label><input type="checkbox" data-dbcol="${c[0]}" ${(db.cols||[]).includes(c[0])?'checked':''}> ${esc(c[1])}</label>`).join('')}</div></details>`:''}
+   <div class="row cx-ctl small" style="margin-top:6px"><input data-dbk="q" placeholder="Nom ou ID" value="${esc(db.q)}" style="width:170px">
+    <select data-dbk="have"><option value="all" ${db.have==='all'?'selected':''}>Tous</option><option value="price" ${db.have==='price'?'selected':''}>Avec un prix</option><option value="none" ${db.have==='none'?'selected':''}>Sans prix (N/A)</option><option value="stale" ${db.have==='stale'?'selected':''}>Prix périmé (> 1 jour)</option><option value="mine" ${db.have==='mine'?'selected':''}>🟣 Dans mes banques / échanges</option></select>
+    <select data-dbk="mem"><option value="all" ${db.mem==='all'?'selected':''}>F2P + membres</option><option value="f2p" ${db.mem==='f2p'?'selected':''}>F2P</option><option value="p2p" ${db.mem==='p2p'?'selected':''}>Membres</option></select>
+    <label>Prix de <input type="number" data-dbk="pmin" value="${esc(db.pmin)}" style="width:80px"> à <input type="number" data-dbk="pmax" value="${esc(db.pmax)}" style="width:90px"></label>
+    <label>Vol. 24 h ≥ <input type="number" min="0" data-dbk="minVol" value="${esc(db.minVol)}" style="width:70px"></label>
+    <button class="btn" data-dba="csv" title="Toutes les lignes filtrées, toutes les colonnes, pour Excel">⬇ CSV (${ex(R.length)})</button><button class="btn" data-dba="reset">Réinitialiser</button></div>
+   <div class="tablewrap"><table class="eqt db-t"><thead><tr><th class="l" data-dbs="name">Objet${db.sort==='name'?(db.dir>0?' ▲':' ▼'):''}</th>${C.map(c=>`<th data-dbs="${c[0]}" title="${esc(c[4]||'')}">${esc(c[1])}${db.sort===c[0]?(db.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>
+   ${show.length?show.map(r=>`<tr data-item="${r.id}" class="${!r.hi&&!r.lo?'lock':''}"><td class="l"><span class="it" style="min-width:0"><img src="${icon(r.m)}" alt="" loading="lazy">${esc(r.name)}</span></td>${C.map(c=>`<td class="num">${c[3](r)}</td>`).join('')}</tr>`).join('')
+     :`<tr><td colspan="${C.length+1}" class="empty">Aucun objet avec ces filtres.</td></tr>`}</tbody></table></div>
+   ${R.length>db.n?`<p class="small"><button class="btn" data-dba="more">Afficher 500 de plus</button> <button class="btn" data-dba="all">Tout afficher (${ex(R.length)}, plus lent)</button></p>`:''}
+   <p class="small mut">🟣 violet = tes addons RuneLite (Flipping Utilities, Data Export : importe-les dans Mon empire) · 🔵 bleu = carnet communautaire HCW Tool Kit (chargé pour les 100 premières lignes). Prix haut/bas = derniers échanges réels ; moyennes calculées sur les vraies 24 h glissantes.</p></section>`;
+  host.innerHTML=h}
+VIEWS.db={label:'Vérificateur & base 🔎',custom:true,render:()=>renderDb()};
+MOVES.db=['🔎 Tape un objet et ton prix : verdict immédiat','🌐 Ou fouille la base complète, triée comme tu veux','⬇ Exporte en CSV si besoin'];
+NEWTABS.add('db');
+{const s=SPACES.find(x=>x[0]==='hv');if(s&&!s[3].includes('db'))s[3].unshift('db');const g=GROUPS.find(x=>x[0]==='hv');if(g&&!g[2].includes('db'))g[2].unshift('db');TAB_ICO.db='Grand_Exchange_icon.png'}
+document.addEventListener('click',e=>{if(tab!=='db')return;const t=e.target.closest('[data-dbset],[data-dbs],[data-dba]');if(!t)return;
+  if(t.dataset.dbset){db.set=t.dataset.dbset;if(db.set==='perso'&&!(db.cols&&db.cols.length))db.cols=DB_SETS.prix[2].slice();db.n=200}
+  else if(t.dataset.dbs){const k=t.dataset.dbs;if(db.sort===k)db.dir=-db.dir;else{db.sort=k;db.dir=k==='name'?1:-1}}
+  else{const a=t.dataset.dba;if(a==='csv'){dbCsv();return}if(a==='more')db.n+=500;if(a==='all')db.n=1e6;if(a==='reset'){Object.assign(db,{q:'',have:'all',mem:'all',minVol:0,pmin:'',pmax:'',n:200})}}
+  dbSave();render()});
+document.addEventListener('change',e=>{if(tab!=='db')return;const c=e.target.dataset&&e.target.dataset.dbcol;if(c){db.cols=db.cols||[];if(e.target.checked){if(!db.cols.includes(c))db.cols.push(c)}else db.cols=db.cols.filter(x=>x!==c);dbSave();render();return}
+  const k=e.target.dataset&&e.target.dataset.dbk;if(!k||['q','vq','vp','vn'].includes(k))return;db[k]=e.target.value;db.n=200;dbSave();render()});
+document.addEventListener('input',e=>{if(tab!=='db')return;const k=e.target.dataset&&e.target.dataset.dbk;if(!k||!['q','vq','vp','vn','pmin','pmax','minVol'].includes(k))return;db[k]=e.target.value;dbSave();
+  if(k==='vq'||k==='vp'||k==='vn'){const v=$('#dbVer');if(v)v.innerHTML=dbVerdict();return}
+  clearTimeout(dbSave.t);dbSave.t=setTimeout(()=>{const pos=e.target.selectionStart;db.n=200;render();const i=document.querySelector(`[data-dbk="${k}"]`);if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},300)});
+{const _hf=hcwFetch;hcwFetch=async function(){await _hf();if(tab==='db'){if(typeof dbGrid!=='undefined'&&dbGrid&&document.getElementById('dbGrid'))dbGridHcw();else render()}}}
+
+/* ---------- courbe de la fiche : 🟣 tes échanges, 🔵 carnet HCW, alch, OSRS normal ---------- */
+let chOpt=Object.assign({mine:true,hcw:true,alch:true,os:false,avg:true},store.get('chOpt',{}));
+let OS_TS={};
+async function chOverlay(id,t0,t1){const o={mine:[],hcw:null,alch:null,os:[],avg:null};
+  if(chOpt.mine)for(const r of Object.values(empTx)){if(r[0]!==WORLD||r[2]!==+id)continue;const t=r[7]/1000;if(t>=t0-60&&t<=t1+3600)o.mine.push({t,p:r[6],q:r[5],b:!!r[4],who:r[1]})}
+  o.mine.sort((a,b)=>a.t-b.t);
+  if(chOpt.hcw){const b=hcwOf(id,'bestBid'),a=hcwOf(id,'bestAsk');if(b!=null||a!=null)o.hcw={bid:b,ask:a};else hcwWant([+id])}
+  if(chOpt.alch&&MAP[id]&&MAP[id].highalch)o.alch=MAP[id].highalch-natPrice;
+  if(chOpt.avg){const d=D24[id];if(d)o.avg=midp(d.avgHighPrice,d.avgLowPrice)}
+  if(chOpt.os&&WORLD==='hc'){const k=id+'|'+curLook;try{if(!OS_TS[k]||Date.now()-OS_TS[k].t>3e5)OS_TS[k]={t:Date.now(),d:(await j(OSRS+`timeseries?id=${id}&lookback=${curLook}`)).data||[]};o.os=OS_TS[k].d}catch(e){o.os=[]}}
+  return o}
+drawChart=async function(){
+  const id=curItem;let data;
+  try{data=(await j(API+`timeseries?id=${id}&lookback=${curLook}`)).data||[]}catch(e){$('#chart').innerHTML=`<p class="err">Graphique indisponible : ${esc(e.message)}</p>`;return}
+  if(id!==curItem)return;
+  if(!data.length){$('#chart').innerHTML='<p class="mut">Pas encore d\'historique pour cette période.</p>'+chLegend();return}
+  const W=600,H=300,P={l:58,r:12,t:12,b:26},VH=60,ph=H-P.t-P.b-VH-8;
+  const xs=data.map(d=>d.timestamp),t0=xs[0],t1=xs[xs.length-1]||t0+1;
+  const O=await chOverlay(id,t0,t1);if(id!==curItem)return;
+  const vals=data.flatMap(d=>[d.avgHighPrice,d.avgLowPrice]).filter(v=>v!=null);
+  let lo=Math.min(...vals),hi=Math.max(...vals);const inBand=v=>v!=null&&v>=lo*0.5&&v<=hi*2;
+  const extra=[].concat(O.mine.map(x=>x.p),O.hcw?[O.hcw.bid,O.hcw.ask]:[],[O.alch,O.avg],O.os.flatMap(d=>[d.avgHighPrice,d.avgLowPrice])).filter(inBand);
+  lo=Math.min(lo,...extra);hi=Math.max(hi,...extra);if(lo===hi){lo*=.95;hi*=1.05}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const vmax=Math.max(1,...data.map(d=>(d.highPriceVolume||0)+(d.lowPriceVolume||0)));
+  const X=t=>P.l+(t-t0)/(t1-t0||1)*(W-P.l-P.r),Y=v=>P.t+(hi-v)/(hi-lo)*ph,yIn=v=>v!=null&&v>=lo&&v<=hi;
+  const line=(D,k)=>{let s='',pen=false;D.forEach(d=>{if(d[k]==null||d.timestamp<t0||d.timestamp>t1){pen=false;return}s+=(pen?'L':'M')+X(d.timestamp).toFixed(1)+','+Y(d[k]).toFixed(1);pen=true});return s};
+  const ticks=4,grid=[];for(let i=0;i<=ticks;i++){const v=lo+(hi-lo)*i/ticks;grid.push(`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${gp(v)}</text>`)}
+  const bw=Math.max(1,(W-P.l-P.r)/data.length-1),vy0=H-P.b;
+  const bars=data.map(d=>{const v=(d.highPriceVolume||0)+(d.lowPriceVolume||0);const h=v/vmax*VH;return `<rect x="${X(d.timestamp)-bw/2}" y="${vy0-h}" width="${bw}" height="${h}" fill="var(--muted)" opacity=".35"/>`}).join('');
+  const hl=(v,c,lab,dash)=>yIn(v)?`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${c}" stroke-width="1.3" stroke-dasharray="${dash||'5 4'}"/><text x="${W-P.r-2}" y="${(Y(v)-3).toFixed(1)}" text-anchor="end" font-size="10" fill="${c}">${lab} ${gp(v)}</text>`:'';
+  let ov='';
+  if(O.os.length){ov+=`<path d="${line(O.os,'avgHighPrice')}" fill="none" stroke="#9aa3ad" stroke-width="1.2" stroke-dasharray="2 3"/><path d="${line(O.os,'avgLowPrice')}" fill="none" stroke="#9aa3ad" stroke-width="1.2" stroke-dasharray="2 3"/>`}
+  if(O.avg)ov+=hl(O.avg,'var(--gold)','moy. 24 h','1 3');
+  if(O.alch)ov+=hl(O.alch,'#e0902f','alch net');
+  if(O.hcw){ov+=hl(O.hcw.bid,'#3b8eea','🔵 offre d\'achat');ov+=hl(O.hcw.ask,'#3b8eea','🔵 offre de vente','8 3')}
+  const PU='#a259ff';const mine=O.mine.filter(x=>yIn(x.p));
+  if(mine.length){ov+=`<path d="${mine.map((x,k)=>(k?'L':'M')+X(Math.max(t0,Math.min(t1,x.t))).toFixed(1)+','+Y(x.p).toFixed(1)).join('')}" fill="none" stroke="${PU}" stroke-width="1.6" opacity=".75"/>`;
+    ov+=mine.map(x=>{const cx=X(Math.max(t0,Math.min(t1,x.t))),cy=Y(x.p);const tt=`<title>${x.b?'Ton achat':'Ta vente'} : ${nf.format(x.q)} × ${nf.format(x.p)} gp · ${esc(x.who)} · ${new Date(x.t*1000).toLocaleString('fr-BE')}</title>`;
+      return x.b?`<polygon points="${cx.toFixed(1)},${(cy-6).toFixed(1)} ${(cx-5).toFixed(1)},${(cy+4).toFixed(1)} ${(cx+5).toFixed(1)},${(cy+4).toFixed(1)}" fill="${PU}" stroke="#fff" stroke-width=".6">${tt}</polygon>`:`<polygon points="${cx.toFixed(1)},${(cy+6).toFixed(1)} ${(cx-5).toFixed(1)},${(cy-4).toFixed(1)} ${(cx+5).toFixed(1)},${(cy-4).toFixed(1)}" fill="${PU}" stroke="#fff" stroke-width=".6">${tt}</polygon>`}).join('')}
+  const fmtT=t=>{const dt=new Date(t*1000);return curLook==='6h'||curLook==='24h'?dt.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):dt.toLocaleDateString('fr-BE',{day:'2-digit',month:'2-digit'})};
+  const xl=[0,.5,1].map(f=>{const t=t0+(t1-t0)*f;return `<text x="${X(t)}" y="${H-8}" text-anchor="${f===0?'start':f===1?'end':'middle'}" font-size="11" fill="var(--muted)">${fmtT(t)}</text>`}).join('');
+  $('#chart').innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Historique des prix">${grid.join('')}${bars}
+   <path d="${line(data,'avgHighPrice')}" fill="none" stroke="var(--up)" stroke-width="1.8"/><path d="${line(data,'avgLowPrice')}" fill="none" stroke="var(--down)" stroke-width="1.8"/>${ov}${xl}
+   <line id="cx" y1="${P.t}" y2="${vy0}" stroke="var(--gold)" stroke-dasharray="3 3" visibility="hidden"/><rect id="hov" x="${P.l}" y="${P.t}" width="${W-P.l-P.r}" height="${vy0-P.t}" fill="transparent" style="pointer-events:${mine.length?'none':'all'}"/></svg>
+   <div id="tip" class="mut" style="font-size:12px;min-height:18px;margin-top:4px">Survole le graphique pour voir les valeurs${mine.length?' ; survole un triangle violet pour ton échange':''}.</div>${chLegend(O)}`;
+  const svg=$('#chart svg');
+  svg.addEventListener('mousemove',e=>{const b=svg.getBoundingClientRect();const x=(e.clientX-b.left)/b.width*W;if(x<P.l)return;
+    let best=data[0];for(const d of data)if(Math.abs(X(d.timestamp)-x)<Math.abs(X(best.timestamp)-x))best=d;
+    const cx=svg.querySelector('#cx');cx.setAttribute('x1',X(best.timestamp));cx.setAttribute('x2',X(best.timestamp));cx.setAttribute('visibility','visible');
+    const osd=O.os.length?O.os.reduce((a,d)=>Math.abs(d.timestamp-best.timestamp)<Math.abs(a.timestamp-best.timestamp)?d:a,O.os[0]):null;
+    $('#tip').innerHTML=`${new Date(best.timestamp*1000).toLocaleString('fr-BE')} · haut <b class="up">${ex(best.avgHighPrice)}</b> · bas <b class="down">${ex(best.avgLowPrice)}</b> · volume ${ex((best.highPriceVolume||0)+(best.lowPriceVolume||0))}${osd?` · <span style="color:#9aa3ad">OSRS ${ex(midp(osd.avgHighPrice,osd.avgLowPrice))}</span>`:''}`})}
+function chLegend(O){O=O||{mine:[],os:[]};const it=(k,c,l,n)=>`<label class="ch-lg"><input type="checkbox" data-chopt="${k}" ${chOpt[k]?'checked':''}><span style="color:${c}">■</span> ${l}${n!=null?` <span class="mut">(${n})</span>`:''}</label>`;
+  return `<div class="row small" style="gap:10px;flex-wrap:wrap;margin-top:4px"><span><b class="up">━</b> prix haut</span><span><b class="down">━</b> prix bas</span>
+   ${it('mine','#a259ff','🟣 mes échanges (Flipping Utilities)',chOpt.mine?O.mine.length:null)}${it('hcw','#3b8eea','🔵 carnet HCW Tool Kit')}${it('alch','#e0902f','alch net')}${it('avg','var(--gold)','moyenne 24 h')}${WORLD==='hc'?it('os','#9aa3ad','OSRS normal',chOpt.os?O.os.length:null):''}</div>
+   ${chOpt.mine&&!O.mine.length?'<p class="small mut">Aucun de tes échanges sur cette période : importe Flipping Utilities dans Mon empire, ou allonge la période.</p>':''}`}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chopt;if(!k)return;chOpt[k]=e.target.checked;store.set('chOpt',chOpt);drawChart()});
+
+/* ---------- 🧪 calculateurs : 🙏 Prière, ✨ Magie, ⛏️ Récolte, 📋 couverture ---------- */
+CX_TABS.splice(CX_TABS.findIndex(t=>t[0]==='best'),0,['pray','🙏 Prière','Prayer'],['magic','✨ Magie','Magic'],['gather','⛏️ Récolte',null]);
+/* durée réelle par endroit (ticks par os), le wiki ne la donne pas : ≈ */
+const PRAY_PLACE=[[/^$/,'enterrer',2],[/gilded altar/i,'autel doré (maison)',3],[/ectofuntus/i,'Ectofuntus',10],[/libation bowl/i,'bol de libation',3]];
+const PRAY_SKIP=/pyre|ectoplasmator|dark altar|shrine|sinister offering|compost|patch/i;
+function cxPrayRows(){const out=[],seen=new Set();RECIPES.forEach((r,ri)=>{const s=(r.sk||[]).find(x=>x.n==='Prayer'&&x.xp>0);if(!s||PRAY_SKIP.test(r.fac||''))return;
+  const fac=(r.fac||'').trim();const pl=PRAY_PLACE.find(p=>p[0].test(fac));if(!pl)return;if(r.mats.length!==1||/^bonemeal$/i.test(r.nm||''))return;
+  const x=cxRow(Object.assign({},r,{ticks:pl[2],sub:pl[1],fac:fac.replace(/,?\s*wilderness chaos altar/i,'')}),ri,'Prayer');if(!x)return;x.tickGuess=true;
+  if(/libation/i.test(fac))x.other=(x.other?x.other+', ':'')+'⚠ vin béni (Sunfire wine) non compté';if(/ectofuntus/i.test(fac))x.other=(x.other?x.other+', ':'')+'⚠ seau de slime à remplir soi-même';
+  const sig=x.label+'|'+x.mats;if(seen.has(sig))return;seen.add(sig);out.push(x)});return out}
+const MAGIC_SKIP=/obelisk of (air|earth|fire)/i;
+function cxAlchRows(){const I=CX_INT[cx.int]||CX_INT.normal;const out=[];if(!natPrice)return out;
+  for(const id of Object.keys(MAP)){const m=MAP[id];if(!m.highalch)continue;const c=cxBuy(id);if(!c)continue;const vol=cxVol(id);if(vol<(+cx.minVol||0))continue;
+    const profit=m.highalch-c-natPrice;const aph0=1200*I.eff/0.97;const cap=Math.min(vol*0.1,m.limit?m.limit/4:Infinity);const aph=Math.min(aph0,cap);
+    out.push({id:+id,m,label:m.name,cost:c+natPrice,rev:m.highalch,profit,xp:65,aph,aph0,thin:cap<aph0,xph:aph*65,gph:aph*profit,gpxp:-profit/65,vol,limit:m.limit})}
+  return cxSort(out.map(x=>Object.assign(x,{lvl:55,miss:plvl('Magic')<55?['Magie 55']:[]}))).filter(x=>!cx.mine||!x.miss.length)}
+/* récolte : rythmes ≈ (unités par heure à 🙂 Normal, niveau moyen, bon outil), modifiables ligne par ligne */
+const GATHER=[['Mining','Copper ore',1,17.5,700],['Mining','Tin ore',1,17.5,700],['Mining','Clay',1,5,700],['Mining','Iron ore',15,35,1100],['Mining','Silver ore',20,40,350],['Mining','Coal',30,50,450],
+  ['Mining','Gold ore',40,65,400],['Mining','Granite (5kg)',45,75,300],['Mining','Mithril ore',55,80,220],['Mining','Adamantite ore',70,95,120],['Mining','Runite ore',85,125,25],['Mining','Amethyst',92,240,85],
+  ['Woodcutting','Logs',1,25,700],['Woodcutting','Oak logs',15,37.5,650],['Woodcutting','Willow logs',30,67.5,600],['Woodcutting','Teak logs',35,85,550],['Woodcutting','Maple logs',45,100,300],
+  ['Woodcutting','Mahogany logs',50,125,250],['Woodcutting','Yew logs',60,175,150],['Woodcutting','Magic logs',75,250,70],['Woodcutting','Redwood logs',90,380,180],
+  ['Fishing','Raw shrimps',1,10,600],['Fishing','Raw anchovies',15,40,500],['Fishing','Raw trout',20,50,350],['Fishing','Raw salmon',30,70,300],['Fishing','Raw tuna',35,80,200],['Fishing','Raw lobster',40,90,180],
+  ['Fishing','Raw swordfish',50,100,120],['Fishing','Raw monkfish',62,120,300],['Fishing','Raw karambwan',65,50,550],['Fishing','Raw shark',76,110,140],['Fishing','Raw anglerfish',82,120,100],
+  ['Hunter','Chinchompa',53,198.4,400],['Hunter','Red chinchompa',63,265,500],['Hunter','Swamp lizard',29,152,250],['Hunter','Orange salamander',47,224,250],['Hunter','Red salamander',59,272,250]];
+function cxGatherRows(){const I=CX_INT[cx.int]||CX_INT.normal;const gr=cx.gr||{};const out=[];
+  for(const [sk,n,l,xp,rate0] of GATHER){if(!rate0&&gr[n]==null)continue;const id=BYNAME[n.toLowerCase()];const sp=id?cxSell(id):null;const rate=gr[n]!=null?+gr[n]:rate0*I.eff/0.85;
+    const vol=id?cxVol(id):null;const cap=vol!=null?vol*0.1:Infinity;const aph=Math.min(rate,cap);
+    out.push({sk,n,id,m:id&&MAP[id],lvl:l,xp,sp,rate0,rate,aph,thin:cap<rate,xph:aph*xp,gph:sp!=null?aph*sp:null,gpxp:sp!=null?-sp/xp:null,profit:sp,vol,custom:gr[n]!=null,miss:plvl(sk)<l?[(SKFR[sk]||sk)+' '+l]:[]})}
+  let R=out.filter(x=>(!cx.mine||!x.miss.length)&&(!cx.q||norm(x.n).includes(norm(cx.q))));
+  if(cx.prof==='gp')R.sort((a,b)=>(b.gph??-1)-(a.gph??-1));else R.sort((a,b)=>b.xph-a.xph);return R}
+const CX_COVER=[['Attack','Combat : pas de recette. Butin et équipement → ⚔️ Combat & butin'],['Strength','Combat : pas de recette'],['Defence','Combat : pas de recette'],['Ranged','Combat ; fabrication des munitions → 🏹 Fletching'],
+  ['Hitpoints','Combat : pas de recette'],['Prayer','🙏 Prière'],['Magic','✨ Magie (enchantements, superheat, plank make, high alch…)'],['Cooking','🍳 Cuisine'],['Woodcutting','⛏️ Récolte (bûches)'],['Fletching','🏹 Fletching'],
+  ['Fishing','⛏️ Récolte (poissons crus)'],['Firemaking','🔥 Firemaking'],['Crafting','💍 Artisanat'],['Smithing','⚒️ Forge'],['Mining','⛏️ Récolte (minerais)'],['Herblore','🧪 Herblore'],
+  ['Agility','Pas d\'objet à acheter ni vendre : XP « gratuite » (marques de grâce à part)'],['Thieving','Butin variable : pas de recette chiffrable'],['Slayer','Butin des monstres : pas de recette'],['Farming','Graines et pousses : à venir (cycles de plusieurs heures)'],
+  ['Runecraft','🔮 Runecraft'],['Hunter','🦋 Mix Hunter + ⛏️ Récolte (chinchompas, salamandres)'],['Construction','🪚 Construction'],['Sailing','⛵ Sailing']];
+const _cxRows=cxRows;cxRows=function(skill,pred){if(skill==='Prayer'&&!pred)return cxPrayRows();const R=_cxRows(skill,pred);return skill==='Magic'?R.filter(x=>!MAGIC_SKIP.test(x.r.fac||'')):R};
+const _renderCx=renderCx;
+renderCx=function(){if(!['pray','magic','gather','best'].includes(cx.t)||!RECIPES.length||!Object.keys(LAT).length){_renderCx();return}
+  const keep=cx.t;if(cx.t!=='best')cx.t='cook';_renderCx();cx.t=keep;   // dessine les boutons et réglages communs
+  const host=$('#alertsHost');const box=host.querySelector('section.box');if(!box)return;
+  box.querySelectorAll('[data-cxt]').forEach(b=>b.classList.toggle('primary',b.dataset.cxt===cx.t));
+  const burn=box.querySelector('[data-cxk="burn"]');if(burn)burn.closest('label').remove();
+  if(cx.t==='best'){host.insertAdjacentHTML('beforeend',cxCoverHtml());return}
+  while(box.nextElementSibling)box.nextElementSibling.remove();let h='';
+  if(cx.t==='pray'){const all=cxRows('Prayer'),rows=cxSort(cxFilter(all)),best=rows[0];
+    h=`<section class="box"><div class="fut-head"><img class="ri-ico" src="${skIcon('Prayer')}" alt=""><h3>🙏 Prière — ${rows.length} méthodes sur ${all.length} chiffrées · ton niveau ${plvl('Prayer')}</h3></div>
+     ${best?`<p>👉 ${cx.prof==='gp'?'Le moins cher':'Le plus rapide'} : <b>${esc(best.label)}</b> — ${gp(best.xph)} XP/h, ${cxG(best.gph)} par heure, ${gpxpFmt(best.gpxp)} gp/XP.</p>`:''}
+     ${cxTable(rows.slice(0,150),'Prayer')}
+     <p class="small mut">Chaque os × chaque endroit (enterrer, autel doré de la maison avec les 2 brûleurs, Ectofuntus, bol de libation). Durées ≈ : enterrer 2 ticks, autel 3, Ectofuntus 10 (broyer + adorer). Wilderness et bûchers (pyres) exclus. « gp/XP » = ce que coûte chaque XP : c'est la colonne qui compte en Prière.</p></section>`}
+  if(cx.t==='magic'){const all=cxRows('Magic'),rows=cxSort(cxFilter(all)),A=cxAlchRows().slice(0,40),best=rows[0];
+    h=`<section class="box"><div class="fut-head"><img class="ri-ico" src="${skIcon('Magic')}" alt=""><h3>✨ Magie — ${rows.length} sorts de fabrication sur ${all.length} chiffrés · ton niveau ${plvl('Magic')}</h3></div>
+     ${best?`<p>👉 ${cx.prof==='gp'?'Le plus rentable':'Le plus rapide'} : <b>${esc(best.label)}</b> — ${gp(best.xph)} XP/h, ${cxG(best.gph)} par heure.</p>`:''}
+     ${cxTable(rows.slice(0,150),'Magic')}
+     <p class="small mut">Enchantements (bijoux, bolts), Superheat, String Jewellery, Plank Make, charge des orbes (Wilderness exclue : seul l'obélisque d'eau compte)… runes comprises dans le coût.</p></section>
+     <section class="box"><h3>🔥 High Level Alchemy (Magie 55, 65 XP par sort) — 40 meilleurs</h3><div class="tablewrap"><table class="eqt cx-t"><thead><tr><th class="l">Objet</th><th>Achat GE</th><th>+ nature</th><th>Alch</th><th>Profit / sort</th><th>Sorts / h</th><th>XP / h</th><th>gp / h</th><th>Limite 4 h</th><th>Vol. 24 h</th></tr></thead><tbody>
+     ${A.length?A.map(x=>`<tr data-item="${x.id}" style="cursor:pointer"><td class="l"><span class="it" style="min-width:0"><img src="${icon(x.m)}" alt="" loading="lazy">${esc(x.label)}${x.thin?' <span class="pill warn" title="Limite d\'achat ou volume du GE trop bas pour tenir 1 200 sorts/h">plafonné</span>':''}</span></td><td class="num">${ex(x.cost-natPrice)}</td><td class="num">${ex(natPrice)}</td><td class="num">${ex(x.rev)}</td><td class="num">${exS(x.profit)}</td><td class="num">${ex(x.aph)}</td><td class="num"><b>${ex(x.xph)}</b></td><td class="num">${cxG(x.gph)}</td><td class="num">${ex(x.limit)}</td><td class="num">${ex(x.vol)}</td></tr>`).join('')
+       :'<tr><td colspan="10" class="empty">Aucun objet (N/A) : baisse « Marché min ».</td></tr>'}</tbody></table></div>
+     <p class="small mut">1 200 sorts/h au maximum (5 ticks), × ton intensité ; plafonné à la limite d'achat ÷ 4 par heure et à 10 % du volume du jour. Achat ${cx.offer==='now'?'instantané':'patient'}.</p></section>`}
+  if(cx.t==='gather'){const R=cxGatherRows();const sks=['Mining','Woodcutting','Fishing','Hunter'];
+    h=`<section class="box"><h3>⛏️ Récolte : ce que rapporte ce que tu ramasses (vendu au GE)</h3>
+     ${sks.map(sk=>{const L=R.filter(x=>x.sk===sk);return `<h3 class="wt"><img class="ri-ico" src="${skIcon(sk)}" alt=""> ${SKFR[sk]||sk} <span class="mut small">ton niveau ${plvl(sk)}</span></h3><div class="tablewrap"><table class="eqt cx-t"><thead><tr><th class="l">Ressource</th><th>Niv.</th><th>XP</th><th>Vente / u</th><th title="Or gagné pour chaque XP">gp / XP</th><th title="Modifiable : ton vrai rythme">Unités / h ✎</th><th>XP / h</th><th>gp / h</th><th>Vol. 24 h</th></tr></thead><tbody>
+       ${L.map(x=>`<tr class="${x.miss.length?'lock':''}"><td class="l"><span class="it" style="min-width:0;cursor:pointer" ${x.id?`data-item="${x.id}"`:''}>${x.m?`<img src="${icon(x.m)}" alt="" loading="lazy">`:''}${esc(x.n)}${x.thin?' <span class="pill warn">plafonné par le marché</span>':''}</span></td><td class="num">${x.lvl}</td><td class="num">${ex1(x.xp)}</td><td class="num">${ex(x.sp)}</td><td class="num">${x.gpxp!=null?gpxpFmt(x.gpxp):'N/A'}</td>
+         <td class="num"><input type="number" min="0" data-cxg="${esc(x.n)}" value="${Math.round(x.rate)}" style="width:72px" title="${x.custom?'Ton rythme':'≈ estimation, à remplacer par ton vrai rythme'}">${x.custom?'':' <span class="mut">≈</span>'}</td><td class="num"><b>${ex(x.xph)}</b></td><td class="num">${x.gph!=null?cxG(x.gph):'N/A'}</td><td class="num">${ex(x.vol)}</td></tr>`).join('')}</tbody></table></div>`}).join('')}
+     <p class="small mut">Rythmes ≈ en 🙂 Normal (niveau moyen, bon outil, banque comprise), adaptés à ton intensité. Ils changent beaucoup avec le niveau et l'équipement : tape ton vrai rythme dans la case ✎, il est retenu. Vente ${cx.offer==='now'?'instantanée':'patiente'}${TAXED?', taxe déduite':''}. Rien en Wilderness (dark crabs, chinchompas noirs, runite de la Wilderness exclus).</p>
+     <p class="small"><button class="linkish" data-cxgr="1">Remettre les rythmes ≈ par défaut</button></p></section>`}
+  host.insertAdjacentHTML('beforeend',h)};
+function cxCoverHtml(){return `<section class="box"><h3>📋 Les 24 compétences : où trouver le calcul</h3><div class="tablewrap"><table class="eqt"><thead><tr><th class="l">Compétence</th><th>Ton niveau</th><th class="l">Où</th></tr></thead><tbody>
+  ${CX_COVER.map(([s,w])=>`<tr><td class="l"><span class="it" style="min-width:0"><img src="${skIcon(s)}" alt="" loading="lazy">${SKFR[s]||s}</span></td><td class="num">${plvl(s)}</td><td class="l small">${esc(w)}</td></tr>`).join('')}</tbody></table></div></section>`}
+document.addEventListener('change',e=>{if(tab!=='cx')return;const n=e.target.dataset&&e.target.dataset.cxg;if(n==null)return;cx.gr=cx.gr||{};if(e.target.value==='')delete cx.gr[n];else cx.gr[n]=Math.max(0,+e.target.value);cxSave();render()});
+document.addEventListener('click',e=>{if(tab!=='cx')return;if(e.target.closest('[data-cxgr]')){cx.gr={};cxSave();render()}});
+{const st=document.createElement('style');st.textContent=`.db-t th[data-dbs]{cursor:pointer;white-space:nowrap}.db-t td{white-space:nowrap}.db-t tbody tr{cursor:pointer}.db-cols{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0}.dbv{margin:6px 0 0 18px;line-height:1.6}.db-v .kv{margin-top:6px}.ch-lg{cursor:pointer;white-space:nowrap}`;document.head.appendChild(st)}
+
+/* 2.4 — Tabulator (bibliothèque de tableaux, MIT) : défilement fluide des 4 682 objets, tri multi-colonnes (Maj + clic),
+   filtre sous chaque en-tête (>1000, <50, 100-500, texte), regroupement (catégorie, métier, prix, fraîcheur…), colonnes déplaçables.
+   Chargée à la demande depuis jsDelivr ; si elle ne charge pas, le tableau simple reste. */
+const TABU_V='6.7.1',TABU_CDN=`https://cdn.jsdelivr.net/npm/tabulator-tables@${TABU_V}/dist/`;
+let tabuP=null,dbGrid=null;
+function loadTabu(){if(window.Tabulator)return Promise.resolve(true);if(tabuP)return tabuP;
+  tabuP=new Promise(res=>{const l=document.createElement('link');l.rel='stylesheet';l.href=TABU_CDN+'css/tabulator_midnight.min.css';document.head.appendChild(l);
+    const s=document.createElement('script');s.src=TABU_CDN+'js/tabulator.min.js';s.onload=()=>res(!!window.Tabulator);s.onerror=()=>{tabuP=null;res(false)};document.head.appendChild(s);setTimeout(()=>res(!!window.Tabulator),12000)});return tabuP}
+/* catégories : déduites du nom et des recettes (le wiki n'en donne pas pour le GE) */
+const CATS=[['🐟 Cru (poisson, viande)',/^raw /],['🌿 Herbes',/^(grimy|clean) |^(guam|marrentill|tarromin|harralander|ranarr|toadflax|irit|avantoe|kwuarm|huasca|snapdragon|cadantine|lantadyme|dwarf weed|torstol) leaf$/],
+  ['🌱 Graines & pousses',/ seeds?$|sapling$|seedling$/],['🧪 Potions',/potion|brew|restore|antipoison|antidote|antifire|antivenom|\(\d\)$|mix\(\d\)$/],['🔮 Runes',/ rune$/],
+  ['🦴 Os & restes',/bones$|ashes$|remains$|^ensouled /],['🏹 Munitions',/arrows?(\(p\+*\))?$|bolts?( \(e\))?(\(p\+*\))?$|darts?(\(p\+*\))?$|javelins?(\(p\+*\))?$|throwing|cannonball|chinchompa|tips?$|heads?$|shafts?$/],
+  ['⛏️ Minerais & barres',/ ore$| bar$|^coal$|^clay$|essence|^amethyst$|^granite|^sandstone|^limestone/],['🪵 Bûches & planches',/logs$|plank$/],
+  ['💎 Gemmes & bijoux',/sapphire|emerald|ruby|diamond|dragonstone|onyx|zenyte|opal|jade|topaz|amulet|necklace|ring(\(\d\))?$|bracelet|tiara/],
+  ['🧵 Cuir & tissus',/hide$|leather$|^wool$|^flax$|bow string|cloth$|silk$/],['⛵ Sailing',CX_SHIP],
+  ['🧰 Outils',/pickaxe|(?<!battle)axe$|hatchet|chisel|^hammer$|tinderbox|harpoon|fishing rod|^saw$|needle|pestle|^bucket|^jug|^vial|^pot$|^knife$|lobster pot|small fishing net/],
+  ['🛡️ Armures',/helm|platebody|platelegs|plateskirt|chainbody|kiteshield|sq shield|boots|gloves|vambraces|chaps|body$|coif|hat$|hood$|robe|cape|shield$|legs$|top$|skirt$|defender|mask$|tassets|chestplate/],
+  ['⚔️ Armes',/sword|scimitar|dagger|mace$|battleaxe|warhammer|halberd|spear|hasta|whip|bow$|crossbow|staff|wand$|claws|maul|blowpipe|trident|sceptre|scythe|godsword|rapier/],
+  ['📜 Clues & téléportations',/clue|casket|teleport|tablet$/],['🎁 Packs & sets',/pack$|set$|\(set\)/]];
+let _catC=new Map(),_catN=-1;
+function itemCat(m){if(_catN!==RECIPES.length){_catC=new Map();_catN=RECIPES.length}if(_catC.has(m.id))return _catC.get(m.id);const n=m.name.toLowerCase();let c=null;for(const [l,re] of CATS)if(re.test(n)){c=l;break}
+  if(!c){const X=dbIndex();if(X.prodSk[n]==='Cooking')c='🍖 Nourriture'}_catC.set(m.id,c||'❔ Autres');return c||'❔ Autres'}
+const tier=p=>!p?'Sans prix (N/A)':p<100?'1 · moins de 100':p<1e3?'2 · 100 à 1 000':p<1e4?'3 · 1 k à 10 k':p<1e5?'4 · 10 k à 100 k':p<1e6?'5 · 100 k à 1 M':'6 · plus de 1 M';
+const freshG=a=>a==null?'4 · jamais échangé':a<3600?'1 · moins d\'1 h':a<86400?'2 · moins d\'1 jour':'3 · plus d\'1 jour (périmé)';
+const DB_GRP={'':'Pas de groupes',cat:'Catégorie',skill:'Métier qui le fabrique',tier:'Tranche de prix',fresh:'Fraîcheur du prix',mem:'F2P / membres',mine:'🟣 Dans mes banques',alchG:'Rentable à l\'alch'};
+const grpOf=(k,r)=>k==='cat'?r.cat:k==='skill'?r.skill:k==='tier'?tier(r.hi||r.lo):k==='fresh'?freshG(r.age):k==='mem'?(r.mem?'⭐ Membres':'F2P'):k==='mine'?(r.bank!=null?'🟣 Oui':'Non'):k==='alchG'?(r.alch==null?'N/A':r.alch>0?'✔ Oui':'Non'):'';
+/* index : métier principal qui fabrique chaque objet */
+const _dbIndex=dbIndex;dbIndex=function(){const X=_dbIndex();if(!X.prodSk){X.prodSk={};RECIPES.forEach(r=>{if(!r.out)return;const k=r.out.toLowerCase();if(X.prodSk[k])return;const s=(r.sk||[]).find(x=>x.xp>0)||(r.sk||[])[0];if(s)X.prodSk[k]=s.n})}return X};
+const _dbRow=dbRow;dbRow=function(id){const r=_dbRow(id);const X=dbIndex();r.skill=X.prodSk[r.name.toLowerCase()]?(SKFR[X.prodSk[r.name.toLowerCase()]]||X.prodSk[r.name.toLowerCase()]):'—';r.cat=itemCat(r.m);return r};
+DB_COLS.splice(2,0,['cat','Catégorie','base',r=>esc(r.cat),'Déduite du nom et des recettes'],['skill','Fabriqué par','rec',r=>esc(r.skill),'Métier de la recette qui le produit']);
+DB_SETS.prix[2].unshift('cat');DB_SETS.rec[2].push('skill');DB_SETS.tout[2]=DB_COLS.map(c=>c[0]);DB_SETS.tout[0]='🌐 Tout';DB_SETS.tout[1]='Toutes les colonnes ('+DB_COLS.length+')';
+db.grp=db.grp||'';
+/* filtre d'en-tête : « >1000 », « <50 », « 100-500 », « =0 », ou du texte */
+function hdrFilter(term,val){term=String(term).trim().replace(/\s/g,'').replace(',','.');if(!term)return true;const k=s=>{const m=/^(-?\d+(?:\.\d+)?)(k|m)?$/i.exec(s);return m?+m[1]*(m[2]?m[2].toLowerCase()==='k'?1e3:1e6:1):NaN};
+  let m;if((m=/^([<>]=?|=)(.+)$/.exec(term))){const n=k(m[2]);if(isNaN(n))return true;if(val==null||typeof val!=='number')return false;return m[1]==='>'?val>n:m[1]==='>='?val>=n:m[1]==='<'?val<n:m[1]==='<='?val<=n:val===n}
+  if((m=/^(-?[\d.]+[km]?)-(-?[\d.]+[km]?)$/i.exec(term))){const a=k(m[1]),b=k(m[2]);if(val==null||typeof val!=='number')return false;return val>=a&&val<=b}
+  if(typeof val==='boolean')return /^(o|y|1|m|⭐)/i.test(term)===val;return norm(String(val??'')).includes(norm(term))}
+const nullLast=(a,b,ar,br,col,dir)=>{const na=a==null||a===''||(typeof a==='number'&&!isFinite(a)),nb=b==null||b===''||(typeof b==='number'&&!isFinite(b));
+  if(na&&nb)return 0;if(na)return dir==='asc'?1:-1;if(nb)return dir==='asc'?-1:1;return typeof a==='string'?a.localeCompare(b,'fr'):(a>b)-(a<b)};
+function dbGridBuild(el,R){const C=dbCols();if(dbGrid){try{dbGrid.destroy()}catch(e){}dbGrid=null}
+  const cols=[{title:'Objet',field:'name',frozen:true,minWidth:190,formatter:c=>{const r=c.getData();return `<span class="it" style="min-width:0"><img src="${icon(r.m)}" alt="" loading="lazy">${esc(r.name)}</span>`},
+      headerFilter:'input',headerFilterPlaceholder:'nom…',headerFilterFunc:(t,v)=>norm(v).includes(norm(t)),sorter:'string'}]
+    .concat(C.map(c=>({title:c[1],field:c[0],headerTooltip:c[4]||c[1],hozAlign:['cat','skill'].includes(c[0])?'left':'right',formatter:cell=>c[3](cell.getData()),sorter:nullLast,
+      headerFilter:'input',headerFilterPlaceholder:['cat','skill','mem'].includes(c[0])?'texte…':'>1000',headerFilterFunc:hdrFilter,
+      accessorDownload:(v,d)=>c[0]==='mem'?(d.mem?'membre':'F2P'):v==null||(typeof v==='number'&&!isFinite(v))?'':typeof v==='number'?Math.round(v*100)/100:v})));
+  const g=db.grp;
+  dbGrid=new Tabulator(el,{data:R,index:'id',columns:cols,height:'72vh',layout:'fitData',movableColumns:true,columnHeaderSortMulti:true,placeholder:'Aucun objet avec ces filtres',
+    initialSort:[{column:db.sort==='name'||C.some(c=>c[0]===db.sort)?db.sort:'name',dir:db.dir>0?'asc':'desc'}],
+    groupBy:g?(d=>grpOf(g,d)):false,groupStartOpen:g&&!['cat','skill'].includes(g),groupToggleElement:'header',
+    groupHeader:(v,n,data)=>{const P=data.filter(d=>d.hi||d.lo).length,B=data.reduce((a,d)=>a+(d.bankV||0),0);return `<b>${esc(v)}</b> <span class="mut">· ${n} objets · ${P} avec un prix${B?` · 🟣 ${gp(B)} en banque`:''}</span>`},
+    rowFormatter:row=>{const d=row.getData();if(!d.hi&&!d.lo)row.getElement().classList.add('lock')}});
+  dbGrid.on('rowClick',(e,row)=>{if(e.target.closest('input,button'))return;openItem(row.getData().id)});
+  dbGrid.on('dataSorted',(sorters)=>{if(!sorters.length)return;db.sort=sorters[0].field;db.dir=sorters[0].dir==='asc'?1:-1;dbSave()});
+  dbGrid.on('dataFiltered',(f,rows)=>{const c=$('#dbCount');if(c)c.textContent=ex(rows.length)});
+  dbGrid.on('tableBuilt',()=>{const c=$('#dbCount');if(c)c.textContent=ex(R.length)});return dbGrid}
+const _renderDb=renderDb;
+renderDb=function(){_renderDb();const host=$('#alertsHost');const tw=host.querySelector('.db-t');if(!tw)return;const box=tw.closest('section');
+  const ctl=box.querySelector('.cx-ctl.small');if(ctl)ctl.insertAdjacentHTML('beforeend',`<label title="Classer les objets en groupes repliables">Grouper par <select data-dbk="grp">${Object.entries(DB_GRP).map(([k,l])=>`<option value="${k}" ${db.grp===k?'selected':''}>${l}</option>`).join('')}</select></label>`);
+  const go=()=>{if(tab!=='db'||!host.contains(tw))return;const R=dbAll();const wrap=tw.closest('.tablewrap');const more=box.querySelector('[data-dba="more"]');if(more)more.closest('p').remove();
+    wrap.outerHTML=`<p class="small mut db-help">Tri : clic sur un en-tête (Maj + clic = plusieurs colonnes) · filtre sous chaque en-tête : <b>&gt;1000</b>, <b>&lt;50</b>, <b>100-500</b>, <b>2k-1m</b> ou du texte · colonnes à glisser et à élargir · <b id="dbCount">${ex(R.length)}</b> objets</p><div id="dbGrid"></div>`;
+    try{dbGridBuild($('#dbGrid'),R);dbHcwIds=R.slice(0,100).map(r=>r.id)}catch(e){console.warn('Tabulator',e)}
+    const cb=box.querySelector('[data-dba="csv"]');if(cb&&!box.querySelector('[data-dba="csvv"]'))cb.insertAdjacentHTML('afterend',' <button class="btn" data-dba="csvv" title="Seulement ce que tu vois : filtres d\'en-tête, tri et colonnes affichées">⬇ CSV de la vue</button>')};
+  if(window.Tabulator)go();else{const n=document.createElement('p');n.className='small mut';n.id='dbLoading';n.textContent='Chargement du tableau avancé (tri multiple, filtres, groupes)…';tw.closest('.tablewrap').before(n);
+    loadTabu().then(okT=>{const l=$('#dbLoading');if(okT){if(l)l.remove();go()}else if(l)l.textContent='Tableau avancé indisponible (pas de réseau vers jsDelivr) : tableau simple.'})}};
+let dbHcwIds=[];function dbGridHcw(){if(!dbGrid)return;try{dbGrid.updateData(dbHcwIds.filter(i=>i in HCWI).map(id=>({id,bid:hcwOf(id,'bestBid'),ask:hcwOf(id,'bestAsk')})))}catch(e){}}
+
+/* ---------- tri au clic sur n'importe quel tableau de l'outil (calculateurs, Mon empire…) ---------- */
+function cellNum(t){t=t.replace(/[\s  ]/g,'');if(!t||/^(–|-|N\/A|…)$/i.test(t))return null;const m=/^([+-−]?)(\d+(?:[.,]\d+)?)(k|M)?/.exec(t);if(!m)return NaN;
+  return (m[1]==='-'||m[1]==='−'?-1:1)*parseFloat(m[2].replace(',','.'))*(m[3]==='k'?1e3:m[3]==='M'?1e6:1)}
+document.addEventListener('click',e=>{const th=e.target.closest('table.eqt:not(.db-t) thead th');if(!th||e.target.closest('input,select,button'))return;
+  const table=th.closest('table'),tb=table.tBodies[0];if(!tb)return;const rows=[...tb.rows];const idx=[...th.parentNode.children].indexOf(th);
+  if(rows.length<2||rows.some(r=>r.cells.length!==th.parentNode.children.length))return;
+  const dir=th.dataset.sd==='desc'?'asc':'desc';th.parentNode.querySelectorAll('th').forEach(h=>{delete h.dataset.sd;h.textContent=h.textContent.replace(/ [▲▼]$/,'')});th.dataset.sd=dir;th.textContent+=dir==='asc'?' ▲':' ▼';
+  const key=r=>{const t=r.cells[idx].textContent.trim();const n=cellNum(t);return n==null?{n:null}:isNaN(n)?{s:t}:{n}};
+  rows.map(r=>[r,key(r)]).sort((a,b)=>{const x=a[1],y=b[1];const nx=x.n==null&&x.s==null,ny=y.n==null&&y.s==null;if(nx&&ny)return 0;if(nx)return 1;if(ny)return -1;
+    const c=x.n!=null&&y.n!=null?x.n-y.n:String(x.s??x.n).localeCompare(String(y.s??y.n),'fr');return dir==='asc'?c:-c}).forEach(([r])=>tb.appendChild(r))});
+{const st=document.createElement('style');st.textContent=`table.eqt:not(.db-t) thead th{cursor:pointer}table.eqt:not(.db-t) thead th:hover{color:var(--gold)}
+#dbGrid{margin-top:6px;max-width:100%;font-variant-numeric:tabular-nums}#dbGrid.tabulator,#dbGrid .tabulator-header,#dbGrid .tabulator-header .tabulator-col,#dbGrid .tabulator-tableholder{background:var(--panel);color:var(--fg);border-color:var(--line)}
+#dbGrid .tabulator-row{background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line)}#dbGrid .tabulator-row.tabulator-row-even{background:var(--panel)}#dbGrid .tabulator-row:hover{background:#4a3f30!important;cursor:pointer}
+#dbGrid .tabulator-row .tabulator-cell{border-right:1px solid var(--line)}#dbGrid .tabulator-row.lock{opacity:.6}#dbGrid .tabulator-col-title{white-space:normal;font-size:12px;color:var(--gold)}
+#dbGrid .tabulator-header-filter input{background:var(--bg);color:var(--fg);border:1px solid var(--line);font-size:11px;padding:2px 4px}#dbGrid .tabulator-group{background:#2f281e;color:var(--fg);border-color:var(--line);padding:6px 10px}
+#dbGrid .tabulator-frozen{background:inherit}#dbGrid .it img{width:20px;height:20px;vertical-align:middle;margin-right:5px}`;document.head.appendChild(st)}
+
+document.addEventListener('click',e=>{if(tab!=='db'||!e.target.closest('[data-dba="csvv"]')||!dbGrid)return;e.stopImmediatePropagation();dbGrid.download('csv',`hc-toolkit-vue-${WORLD}-${new Date().toISOString().slice(0,10)}.csv`,{delimiter:';',bom:true})},true);
 
 applyCompact();if(WORLD==='osrs')document.body.classList.add('osrs');
 {const ls=$('.logo-s');if(ls)ls.firstChild.textContent=(WORLD==='osrs'?'OSRS normal (taxe 2 %)':'Hardcore Worlds')+' · ';}
